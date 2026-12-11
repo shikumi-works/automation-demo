@@ -9,19 +9,37 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto
 .wrap{max-width:640px;margin:0 auto;padding:24px 16px}
 h1{font-size:1.3rem}
 p{color:#5f7272;line-height:1.7}
-a.card{display:block;background:#fff;border:1px solid #dbe5e5;border-radius:14px;padding:18px;margin:14px 0;text-decoration:none;color:inherit}
-a.card b{font-size:1.05rem;color:#0f766e}
-a.card span{display:block;margin-top:6px;color:#5f7272;font-size:.9rem;line-height:1.6}
+.card{background:#fff;border:1px solid #dbe5e5;border-radius:14px;padding:18px;margin:14px 0}
+.card b{font-size:1.05rem;color:#0f766e}
+.card span{display:block;margin-top:6px;color:#5f7272;font-size:.9rem;line-height:1.6}
+.links{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.links a{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:600;font-size:.92rem;padding:11px 8px;border-radius:10px}
+.links a.cust{background:#0f766e;color:#fff}
+.links a.adm{background:#fff;color:#0f766e;border:1.5px solid #0f766e}
 .note{font-size:.82rem;color:#5f7272;margin-top:20px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>業務自動化システム 見本</h1>
-<p>地域密着型サービス業向けの仕組みの見本です。料金・社名・データはすべて架空です。</p>
-<a class="card" href="./estimate/"><b>自動概算見積もりシステム</b><span>清掃箇所と台数を選ぶだけで、割引・出張費・税込みの概算金額がその場で出て、そのまま申し込めます。</span></a>
-<a class="card" href="./inquiry/"><b>問い合わせ対応の自動化</b><span>問い合わせ受付から即時返信、台帳記録、日程調整、リマインドまでを自動化する仕組みの見本です。</span></a>
-<p class="note">※ 見本のため、入力内容はこのブラウザ内でのみ使われ、外部に送信されません。</p>
+<p>地域密着型サービス業向けの仕組みの見本です。お客様が見る画面と、店側が使う管理画面を分けてあります。料金・社名・データはすべて架空です。</p>
+<div class="card">
+<b>自動概算見積もりシステム</b>
+<span>清掃箇所と台数を選ぶだけで、割引・出張費・税込みの概算金額がその場で出て、そのまま申し込めます。店側画面では申し込みの一覧とステータス管理ができます。</span>
+<div class="links">
+<a class="cust" href="./estimate/">お客様画面を見る</a>
+<a class="adm" href="./estimate/admin/">店側画面を見る</a>
+</div>
+</div>
+<div class="card">
+<b>問い合わせ対応の自動化</b>
+<span>問い合わせ受付から即時返信、台帳記録、日程調整、リマインドまでを自動化する仕組みの見本です。店側画面では未対応アラートやダッシュボード、候補日時の提示ができます。</span>
+<div class="links">
+<a class="cust" href="./inquiry/">お客様画面を見る</a>
+<a class="adm" href="./inquiry/admin/">店側画面を見る</a>
+</div>
+</div>
+<p class="note">※ 見本のため、入力内容はこのブラウザ内でのみ使われ、外部に送信されません。実運用では店側画面に認証を付け、お客様には見えない形で運用します。</p>
 </div>
 </body>
 </html>

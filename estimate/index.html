@@ -86,10 +86,6 @@ input[type=text],input[type=tel],input[type=email],input[type=date],select,texta
   <h1>🧽 さっぱり家事サービス</h1>
   <p>ハウスクリーニング 自動概算見積もり（システム見本・架空の料金です）</p>
 </header>
-<nav class="tabs">
-  <button class="on" data-act="tab" data-v="customer">お客様画面</button>
-  <button data-act="tab" data-v="admin">店側 管理画面</button>
-</nav>
 
 <main class="wrap" id="view-customer">
   <div class="demo">※ これは見本です。料金・社名はすべて架空で、申し込みデータはこのブラウザ内にのみ保存されます。</div>
@@ -104,16 +100,6 @@ input[type=text],input[type=tel],input[type=email],input[type=date],select,texta
   <div class="card" id="summary"></div>
 </main>
 
-<main class="wrap" id="view-admin" style="display:none">
-  <div class="demo">※ 見本の管理画面です。パスワード等の認証は付けていません。実運用ではサーバー側の認証が必須です。</div>
-  <div class="stats" id="stats"></div>
-  <div class="card" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-    <label for="filter" style="font-weight:600;font-size:.9rem">表示：</label>
-    <select id="filter" style="width:auto;flex:1;margin:0"></select>
-    <button class="btn sub sm" data-act="resetSample">サンプルに戻す</button>
-  </div>
-  <div id="orders"></div>
-</main>
 
 <div class="bar" id="bar">
   <div class="t"><small>概算合計（税込）</small><b id="barTotal">0円</b></div>
@@ -256,8 +242,8 @@ function submitApply(form){
   openModal(`<h3>お申し込みを受け付けました</h3>
   <p>受付番号：<b>${order.id}</b></p>
   <p>概算合計（税込）：<b>${yen(order.est.total)}</b><br>希望日：${esc(f.date)}　${esc(f.time)}</p>
-  <p class="note">担当者より、ご入力の電話番号またはメールにて確認のご連絡をいたします。<br>（見本のため実際の送信は行われず、「店側 管理画面」に反映されます。）</p>
-  <div class="actions"><button class="btn sub" data-act="toAdmin">管理画面で確認</button><button class="btn" data-act="newEstimate">新しい見積もりを作る</button></div>`);
+  <p class="note">担当者より、ご入力の電話番号またはメールにて確認のご連絡をいたします。<br>（見本のため、実際の送信は行われません。）</p>
+  <div class="actions"><button class="btn" data-act="newEstimate">新しい見積もりを作る</button></div>`);
 }
 const pad3=n=>String(n).padStart(3,'0');
 

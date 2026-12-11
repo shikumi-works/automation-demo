@@ -1,0 +1,338 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自動概算見積もり 店側管理画面（見本）</title>
+<style>
+:root{--main:#0f766e;--main-d:#0b5a54;--bg:#f3f7f7;--card:#fff;--line:#dbe5e5;--text:#1f2d2d;--sub:#5f7272;--warn:#b45309;--danger:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:96px}
+body.admin-mode{padding-bottom:24px}
+.wrap{max-width:720px;margin:0 auto;padding:12px}
+header{background:var(--main);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:1.15rem}
+header p{margin:2px 0 0;font-size:.78rem;opacity:.85}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs button{flex:1;padding:12px 8px;border:0;background:none;font-size:.95rem;font-weight:600;color:var(--sub);border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--main);border-bottom-color:var(--main)}
+h2{font-size:1.02rem;margin:20px 0 8px}
+h2 .n{display:inline-block;background:var(--main);color:#fff;border-radius:50%;width:1.5em;height:1.5em;text-align:center;line-height:1.5em;font-size:.85em;margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.svc.active{border-color:var(--main);box-shadow:0 0 0 2px rgba(15,118,110,.15)}
+.svc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.svc-name{font-weight:700}
+.svc-price{font-size:.82rem;color:var(--sub)}
+.stepper{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1px solid var(--main);background:#fff;color:var(--main);font-size:1.3rem;cursor:pointer;line-height:1}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper .q{min-width:2.8em;text-align:center;font-weight:700}
+.opts{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.opt,.global-opt{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:.92rem}
+.opt input,.global-opt input{width:20px;height:20px;accent-color:var(--main);flex-shrink:0}
+.opt .p,.global-opt .p{margin-left:auto;color:var(--sub);font-size:.82rem;white-space:nowrap}
+.note{font-size:.78rem;color:var(--sub)}
+.bd .r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eef3f3}
+.bd .l{flex:1;font-size:.92rem}
+.bd .l small{display:block;color:var(--sub);font-size:.76rem}
+.bd .a{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bd .minus .a{color:var(--danger)}
+.bd .sum{background:#f3f9f8;font-weight:700;padding-left:6px;padding-right:6px}
+.bd .grand{border-bottom:0;font-size:1.1rem;font-weight:800;color:var(--main-d);padding-top:12px}
+.bd .grand .a{font-size:1.3rem}
+.check{font-size:.8rem;margin-top:8px;padding:6px 10px;border-radius:8px}
+.check.ok{background:#e6f6ef;color:#0b6b43}
+.check.ng{background:#fde8e8;color:var(--danger)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:6;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+body.admin-mode .bar{display:none}
+.bar .t{flex:1}
+.bar .t small{display:block;font-size:.72rem;color:var(--sub)}
+.bar .t b{font-size:1.3rem;color:var(--main-d)}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-size:1rem;font-weight:700;background:var(--main);color:#fff;cursor:pointer}
+.btn:disabled{background:#a9bcbc;cursor:default}
+.btn.sub{background:#fff;color:var(--main);border:1px solid var(--main)}
+.btn.sm{padding:7px 12px;font-size:.85rem}
+.btn.red{background:#fff;color:var(--danger);border:1px solid var(--danger)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:16px}}
+.sheet h3{margin:0 0 4px}
+.meta{font-size:.8rem;color:var(--sub);margin-bottom:8px}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions .btn{flex:1;min-width:120px}
+label.f{display:block;font-size:.85rem;font-weight:600;margin-top:10px}
+label.f em{color:var(--danger);font-style:normal}
+input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{width:100%;padding:11px;border:1px solid #b9c9c9;border-radius:8px;font-size:1rem;margin-top:4px;background:#fff;font-family:inherit}
+.err{color:var(--danger);font-size:.82rem;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.15rem;color:var(--main-d)}
+.stat span{font-size:.72rem;color:var(--sub)}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.badge{font-size:.75rem;padding:2px 10px;border-radius:99px;font-weight:700;color:#fff}
+.s0{background:#2563eb}.s1{background:#7c3aed}.s2{background:#d97706}.s3{background:#059669}.s4{background:#6b7280}
+.orow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.orow select{width:auto;margin:0;padding:7px;flex:1;min-width:130px}
+.detail{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.88rem}
+.empty{text-align:center;color:var(--sub);padding:24px 8px}
+.demo{background:#fff8e6;border:1px solid #f3d98b;color:#7a5a00;font-size:.78rem;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+@media print{header,.tabs,.bar,.actions,body>.wrap{display:none!important}.modal{position:static;display:block;background:none}.sheet{max-height:none;overflow:visible}}
+</style>
+</head>
+<body class="admin-mode">
+<header>
+  <h1>🧽 さっぱり家事サービス</h1>
+  <p>ハウスクリーニング 自動概算見積もり（店側 管理画面・見本）</p>
+</header>
+
+
+<main class="wrap" id="view-admin">
+  <div class="demo">※ 見本の管理画面です。パスワード等の認証は付けていません。実運用ではサーバー側の認証が必須です。</div>
+  <div class="stats" id="stats"></div>
+  <div class="card" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <label for="filter" style="font-weight:600;font-size:.9rem">表示：</label>
+    <select id="filter" style="width:auto;flex:1;margin:0"></select>
+    <button class="btn sub sm" data-act="resetSample">サンプルに戻す</button>
+  </div>
+  <div id="orders"></div>
+</main>
+
+  <button class="btn" id="btnEstimate" data-act="estimate" disabled>見積書を見る</button>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const yen=n=>n.toLocaleString('ja-JP')+'円';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+
+/* ===== 架空の料金表（すべて税抜） ===== */
+const TAX_RATE=10, TRAVEL_FEE=3000, TRAVEL_FREE_FROM=30000, WEEKEND_FEE=3000;
+const SERVICES=[
+ {id:'ac',name:'エアコン基本清掃',unit:'台',price:10000,max:10,desc:'壁掛けタイプ・分解高圧洗浄',opts:[{id:'ac_coat',name:'防カビ抗菌コート',price:2000}]},
+ {id:'ac2',name:'エアコン（お掃除機能付き）',unit:'台',price:18000,max:10,desc:'自動お掃除機能付きタイプ',opts:[{id:'ac2_coat',name:'防カビ抗菌コート',price:2000}]},
+ {id:'kitchen',name:'キッチン',unit:'箇所',price:15000,max:3,desc:'シンク・コンロ・レンジフード外面',opts:[{id:'k_fan',name:'換気扇 分解洗浄',price:4000}]},
+ {id:'bath',name:'浴室',unit:'室',price:13000,max:3,desc:'床・壁・天井・浴槽・排水口',opts:[{id:'b_coat',name:'防カビコート',price:3000},{id:'b_mirror',name:'鏡のウロコ除去',price:2500}]},
+ {id:'toilet',name:'トイレ',unit:'室',price:8000,max:5,desc:'便器・床・壁・換気口',opts:[{id:'t_coat',name:'汚れ防止コート',price:1500}]},
+ {id:'wash',name:'洗面台',unit:'台',price:6000,max:5,desc:'ボウル・鏡・水栓・収納外面',opts:[]},
+ {id:'machine',name:'洗濯機 分解洗浄',unit:'台',price:12000,max:3,desc:'縦型・ドラム式対応',opts:[]},
+ {id:'window',name:'窓・サッシ',unit:'枚',price:2500,max:20,desc:'ガラス・サッシ・レール',opts:[{id:'w_screen',name:'網戸清掃',price:800}]}
+];
+const STATUS=['新規','連絡済み','日程確定','作業完了','キャンセル'];
+
+const state={qty:{},opts:{},weekend:false};
+
+/* ===== 料金計算（状態を引数で受け取る純関数） ===== */
+function calc(st){
+  const lines=[];let sub=0,cats=0;
+  SERVICES.forEach(s=>{
+    const q=st.qty[s.id]||0;if(q<=0)return;
+    cats++;
+    const a=s.price*q;sub+=a;
+    lines.push({label:s.name,calc:yen(s.price)+' × '+q+s.unit,amount:a});
+    s.opts.forEach(o=>{
+      if(st.opts[o.id]){const b=o.price*q;sub+=b;lines.push({label:'└ '+o.name,calc:yen(o.price)+' × '+q+s.unit,amount:b});}
+    });
+  });
+  const ratePct=cats>=5?10:cats>=3?5:0;
+  const discount=Math.floor(sub*ratePct/100);
+  const after=sub-discount;
+  const travel=(sub>0&&after<TRAVEL_FREE_FROM)?TRAVEL_FEE:0;
+  const weekend=(sub>0&&st.weekend)?WEEKEND_FEE:0;
+  const taxable=after+travel+weekend;
+  const tax=Math.floor(taxable*TAX_RATE/100);
+  const total=taxable+tax;
+  // 検算：別の方法で再計算して一致を確認
+  const sumLines=lines.reduce((t,l)=>t+l.amount,0);
+  const ok=(sumLines===sub)&&(total===Math.floor(taxable*(100+TAX_RATE)/100))&&(sub-discount+travel+weekend===taxable);
+  return {lines,cats,sub,ratePct,discount,after,travel,weekend,taxable,tax,total,ok,count:lines.length};
+}
+
+/* ===== 内訳HTML（概算画面・見積書・管理画面で共通） ===== */
+function breakdownHTML(c){
+  if(!c.lines.length)return '<div class="empty">清掃箇所を選ぶと、ここに内訳が表示されます。</div>';
+  let h='<div class="bd">';
+  c.lines.forEach(l=>{h+=`<div class="r"><div class="l">${esc(l.label)}<small>${esc(l.calc)}</small></div><div class="a">${yen(l.amount)}</div></div>`;});
+  h+=`<div class="r sum"><div class="l">小計（税抜）</div><div class="a">${yen(c.sub)}</div></div>`;
+  if(c.ratePct>0)h+=`<div class="r minus"><div class="l">複数箇所割引（${c.cats}箇所・${c.ratePct}%）<small>${yen(c.sub)} × ${c.ratePct}%（円未満切り捨て）</small></div><div class="a">-${yen(c.discount)}</div></div>`;
+  h+=`<div class="r"><div class="l">出張費<small>${c.travel?'割引後小計が'+yen(TRAVEL_FREE_FROM)+'未満のため':yen(TRAVEL_FREE_FROM)+'以上は無料'}</small></div><div class="a">${yen(c.travel)}</div></div>`;
+  if(c.weekend)h+=`<div class="r"><div class="l">土日祝日作業料</div><div class="a">${yen(c.weekend)}</div></div>`;
+  h+=`<div class="r sum"><div class="l">課税対象額<small>${yen(c.after)} + ${yen(c.travel)} + ${yen(c.weekend)}</small></div><div class="a">${yen(c.taxable)}</div></div>`;
+  h+=`<div class="r"><div class="l">消費税（${TAX_RATE}%）<small>円未満切り捨て</small></div><div class="a">${yen(c.tax)}</div></div>`;
+  h+=`<div class="r grand"><div class="l">概算合計（税込）</div><div class="a">${yen(c.total)}</div></div></div>`;
+  return h;
+}
+
+/* ===== お客様画面 ===== */
+function renderServices(){
+  let h='';
+  SERVICES.forEach(s=>{
+    const q=state.qty[s.id]||0;
+    h+=`<div class="card svc ${q?'active':''}"><div class="svc-top"><div><div class="svc-name">${esc(s.name)}</div><div class="svc-price">${yen(s.price)} / ${s.unit}　${esc(s.desc)}</div></div>
+    <div class="stepper"><button data-act="dec" data-id="${s.id}" ${q<=0?'disabled':''} aria-label="減らす">−</button><span class="q">${q}${s.unit}</span><button data-act="inc" data-id="${s.id}" ${q>=s.max?'disabled':''} aria-label="増やす">＋</button></div></div>`;
+    if(q>0&&s.opts.length){
+      h+='<div class="opts">';
+      s.opts.forEach(o=>{h+=`<label class="opt"><input type="checkbox" data-opt="${o.id}" ${state.opts[o.id]?'checked':''}>${esc(o.name)}<span class="p">+${yen(o.price)} / ${s.unit}</span></label>`;});
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  $('#services').innerHTML=h;
+}
+function renderSummary(){
+  const c=calc(state);
+  $('#summary').innerHTML=breakdownHTML(c)+(c.lines.length?`<div class="check ${c.ok?'ok':'ng'}">${c.ok?'✔ 検算OK：明細の合計と各金額が一致しています。':'✖ 検算エラー：金額が一致しません。'}</div>`:'');
+  $('#barTotal').textContent=yen(c.total);
+  $('#btnEstimate').disabled=c.lines.length===0;
+}
+function refresh(){renderServices();renderSummary();}
+
+/* ===== モーダル ===== */
+function openModal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('open');$('#sheet').scrollTop=0;}
+function closeModal(){$('#modal').classList.remove('open');}
+let current=null; // 見積書として確定した内容
+
+function showEstimate(){
+  const c=calc(state);if(!c.lines.length)return;
+  const now=new Date(),valid=new Date(now.getTime()+14*86400000);
+  current={no:'EST-'+ymd(now).replace(/-/g,'')+pad(now.getHours())+pad(now.getMinutes()),issued:ymd(now),valid:ymd(valid),est:c};
+  openModal(`<h3>概算見積書</h3>
+  <div class="meta">見積番号：${current.no}<br>発行日：${current.issued}　有効期限：${current.valid}<br>発行：さっぱり家事サービス（架空）</div>
+  ${breakdownHTML(c)}
+  <div class="check ${c.ok?'ok':'ng'}">${c.ok?'✔ 検算OK':'✖ 検算エラー'}</div>
+  <p class="note">※ 本見積は概算です。現地の状況（汚れの程度・設置状況など）により、正式見積額が変わる場合があります。</p>
+  <div class="actions"><button class="btn sub" data-act="close">戻る</button><button class="btn sub" data-act="print">印刷</button><button class="btn" data-act="apply">申し込みに進む</button></div>`);
+}
+function showApply(err,v){
+  v=v||{};
+  const min=ymd(new Date(Date.now()+86400000));
+  openModal(`<h3>お申し込み</h3>
+  <div class="meta">概算合計（税込）：<b>${yen(current.est.total)}</b>（${current.no}）</div>
+  <form id="applyForm" novalidate>
+  <label class="f">お名前<em>*</em><input type="text" name="name" value="${esc(v.name||'')}" autocomplete="name"></label>
+  <label class="f">電話番号<em>*</em><input type="tel" name="tel" value="${esc(v.tel||'')}" autocomplete="tel"></label>
+  <label class="f">メールアドレス<input type="email" name="email" value="${esc(v.email||'')}" autocomplete="email"></label>
+  <label class="f">作業先のご住所<em>*</em><input type="text" name="address" value="${esc(v.address||'')}" autocomplete="street-address"></label>
+  <label class="f">希望日（第1希望）<em>*</em><input type="date" name="date" min="${min}" value="${esc(v.date||'')}"></label>
+  <label class="f">希望時間帯<select name="time">${['指定なし','午前（9:00〜12:00）','午後（13:00〜17:00）'].map(t=>`<option ${v.time===t?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="f">ご要望・備考<textarea name="note" rows="3">${esc(v.note||'')}</textarea></label>
+  ${err?`<div class="err">${esc(err)}</div>`:''}
+  <div class="actions"><button type="button" class="btn sub" data-act="estimateBack">見積書に戻る</button><button type="submit" class="btn">この内容で申し込む</button></div>
+  </form>`);
+}
+function submitApply(form){
+  const f=Object.fromEntries(new FormData(form).entries());
+  ['name','tel','address','date'].forEach(k=>f[k]=(f[k]||'').trim());
+  if(!f.name||!f.tel||!f.address||!f.date){showApply('お名前・電話番号・ご住所・希望日は必須です。',f);return;}
+  if(!/^[0-9０-９+\-ー\s()]{9,}$/.test(f.tel)){showApply('電話番号の形式をご確認ください。',f);return;}
+  const orders=loadOrders();
+  const day=ymd(new Date()).replace(/-/g,'');
+  const seq=orders.filter(o=>o.id.indexOf('HC-'+day)===0).reduce((m,o)=>Math.max(m,parseInt(o.id.slice(-3),10)||0),0)+1;
+  const order={id:'HC-'+day+'-'+pad3(seq),createdAt:new Date().toISOString(),estNo:current.no,customer:f,est:current.est,status:'新規'};
+  orders.push(order);saveOrders(orders);
+  openModal(`<h3>お申し込みを受け付けました</h3>
+  <p>受付番号：<b>${order.id}</b></p>
+  <p>概算合計（税込）：<b>${yen(order.est.total)}</b><br>希望日：${esc(f.date)}　${esc(f.time)}</p>
+  <p class="note">担当者より、ご入力の電話番号またはメールにて確認のご連絡をいたします。<br>（見本のため実際の送信は行われず、「店側 管理画面」に反映されます。）</p>
+  <div class="actions"><button class="btn sub" data-act="toAdmin">管理画面で確認</button><button class="btn" data-act="newEstimate">新しい見積もりを作る</button></div>`);
+}
+const pad3=n=>String(n).padStart(3,'0');
+
+/* ===== データ保存（localStorage不可の環境ではメモリのみ） ===== */
+const KEY='hc_demo_orders_v1';
+let mem=null;
+function sampleOrders(){
+  const mk=(id,daysAgo,c,st,status)=>({id,createdAt:new Date(Date.now()-daysAgo*86400000).toISOString(),estNo:'EST-SAMPLE',customer:c,est:calc(st),status});
+  const day=ymd(new Date()).replace(/-/g,'');
+  return [
+    mk('HC-'+day+'-901',3,{name:'山田 花子',tel:'090-1111-2222',email:'hanako@example.com',address:'東京都○○区1-2-3',date:ymd(new Date(Date.now()+5*86400000)),time:'午前（9:00〜12:00）',note:'エアコンは2台とも2階です。'},{qty:{ac:2,bath:1},opts:{ac_coat:true},weekend:false},'日程確定'),
+    mk('HC-'+day+'-902',1,{name:'佐藤 一郎',tel:'080-3333-4444',email:'',address:'神奈川県△△市4-5-6',date:ymd(new Date(Date.now()+9*86400000)),time:'指定なし',note:''},{qty:{kitchen:1,bath:1,toilet:1,wash:1,window:6},opts:{k_fan:true,b_coat:true,w_screen:true},weekend:true},'新規'),
+    mk('HC-'+day+'-903',7,{name:'鈴木 みどり',tel:'070-5555-6666',email:'midori@example.com',address:'埼玉県□□市7-8-9',date:ymd(new Date(Date.now()-2*86400000)),time:'午後（13:00〜17:00）',note:''},{qty:{ac2:1,machine:1},opts:{},weekend:false},'作業完了')
+  ];
+}
+function loadOrders(){
+  if(mem)return mem;
+  let r=null;
+  try{r=localStorage.getItem(KEY);}catch(e){}
+  try{mem=r!==null?JSON.parse(r):sampleOrders();}catch(e){mem=sampleOrders();}
+  saveOrders(mem);
+  return mem;
+}
+function saveOrders(o){mem=o;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+
+/* ===== 管理画面 ===== */
+const opened=new Set();
+function renderAdmin(){
+  const all=loadOrders();
+  const sel=$('#filter'),cur=sel.value||'all';
+  sel.innerHTML='<option value="all">すべて（'+all.length+'件）</option>'+STATUS.map(s=>`<option value="${s}">${s}（${all.filter(o=>o.status===s).length}件）</option>`).join('');
+  sel.value=cur;
+  const sales=all.filter(o=>o.status!=='キャンセル').reduce((t,o)=>t+o.est.total,0);
+  $('#stats').innerHTML=`<div class="stat"><b>${all.length}</b><span>申込総数</span></div><div class="stat"><b>${all.filter(o=>o.status==='新規').length}</b><span>未対応（新規）</span></div><div class="stat"><b>${yen(sales)}</b><span>見込売上（税込・キャンセル除く）</span></div>`;
+  const list=all.filter(o=>cur==='all'||o.status===cur).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  if(!list.length){$('#orders').innerHTML='<div class="empty">該当する申し込みはありません。</div>';return;}
+  $('#orders').innerHTML=list.map(o=>{
+    const si=STATUS.indexOf(o.status),c=o.customer;
+    return `<div class="card"><div class="oh"><b>${esc(o.id)}</b><span class="badge s${si}">${esc(o.status)}</span></div>
+    <div style="margin-top:4px">${esc(c.name)} 様　<span class="note">${esc(c.tel)}</span></div>
+    <div class="note">受付：${new Date(o.createdAt).toLocaleString('ja-JP')}／希望：${esc(c.date)} ${esc(c.time)}</div>
+    <div style="margin-top:4px">概算合計（税込）：<b>${yen(o.est.total)}</b></div>
+    <div class="orow"><select data-st="${o.id}">${STATUS.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select>
+    <button class="btn sub sm" data-act="detail" data-id="${o.id}">${opened.has(o.id)?'詳細を閉じる':'詳細'}</button>
+    <button class="btn red sm" data-act="del" data-id="${o.id}">削除</button></div>
+    ${opened.has(o.id)?`<div class="detail"><div class="note">住所：${esc(c.address)}<br>メール：${esc(c.email||'（未入力）')}<br>備考：${esc(c.note||'（なし）')}<br>見積番号：${esc(o.estNo)}</div>${breakdownHTML(o.est)}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+/* ===== イベント ===== */
+function setTab(v){
+  const adm=v==='admin';
+  $('#view-customer').style.display=adm?'none':'';
+  $('#view-admin').style.display=adm?'':'none';
+  document.body.classList.toggle('admin-mode',adm);
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(adm)renderAdmin();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  if(e.target.id==='modal'){closeModal();return;}
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act,id=t.dataset.id;
+  const s=SERVICES.find(x=>x.id===id);
+  switch(a){
+    case 'tab':setTab(t.dataset.v);break;
+    case 'inc':if(state.qty[id]<s.max||state.qty[id]===undefined){state.qty[id]=(state.qty[id]||0)+1;}refresh();break;
+    case 'dec':state.qty[id]=Math.max(0,(state.qty[id]||0)-1);if(!state.qty[id])s.opts.forEach(o=>delete state.opts[o.id]);refresh();break;
+    case 'estimate':showEstimate();break;
+    case 'estimateBack':showEstimate();break;
+    case 'apply':showApply();break;
+    case 'close':closeModal();break;
+    case 'print':window.print();break;
+    case 'toAdmin':closeModal();setTab('admin');break;
+    case 'newEstimate':closeModal();state.qty={};state.opts={};state.weekend=false;$('#weekend').checked=false;refresh();window.scrollTo(0,0);break;
+    case 'detail':opened.has(id)?opened.delete(id):opened.add(id);renderAdmin();break;
+    case 'del':if(confirm('この申し込みを削除しますか？')){saveOrders(loadOrders().filter(o=>o.id!==id));renderAdmin();}break;
+    case 'resetSample':if(confirm('申し込みデータをサンプルに戻します。よろしいですか？')){saveOrders(sampleOrders());renderAdmin();}break;
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.opt){state.opts[t.dataset.opt]=t.checked;renderSummary();}
+  else if(t.id==='weekend'){state.weekend=t.checked;renderSummary();}
+  else if(t.dataset.st){const o=loadOrders();const x=o.find(v=>v.id===t.dataset.st);if(x){x.status=t.value;saveOrders(o);renderAdmin();}}
+  else if(t.id==='filter'){renderAdmin();}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='applyForm'){e.preventDefault();submitApply(e.target);}});
+
+renderAdmin();
+</script>
+</body>
+</html>
+
+</body></html>

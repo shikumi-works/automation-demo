@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>さくらリフォーム 問い合わせ管理</title>
-<meta name="description" content="リフォーム会社を想定した問い合わせ管理の見本です。お客様画面で相談内容を送ると自動返信メールの文面が確認でき、店側が出した3つの候補日時から日程を確定できます。店側画面には未対応の24時間超アラート、ステータス別と流入元別のダッシュボード、検索と絞り込み、前日リマインドの送信予定表示があります。CRMや予約管理の画面に近い構成です。">
+<title>さくらリフォーム 無料相談・お見積り</title>
+<meta name="description" content="リフォームの無料相談・お見積り受付の見本です。送信すると自動返信メールの文面が確認でき、店舗が出した3つの候補日時から日程を確定できます。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
   /* レイアウト: 上部に社名と切替タブ。管理画面は 警告 → ダッシュボード → 絞り込み → 案件カード の順に並べる1カラム(最大760px) */
@@ -216,19 +216,10 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>さくらリフォーム</h1><small>問い合わせ管理システム</small></div>
+    <div class="brand"><h1>さくらリフォーム</h1><small>無料相談・お見積り受付</small></div>
     <p class="demo">動作見本です。会社名・お客様情報はすべて架空です。</p>
   </div>
 </header>
-
-<div class="tabbar">
-  <div class="wrap">
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-customer" data-tab="customer" aria-selected="true" aria-controls="customer">お客様画面</button>
-      <button class="tab" role="tab" id="tab-admin" data-tab="admin" aria-selected="false" aria-controls="admin">店側管理画面<span class="cnt" id="tabCnt" hidden>0</span></button>
-    </div>
-  </div>
-</div>
 
 <main class="wrap">
   <!-- ===== お客様画面 ===== -->
@@ -299,7 +290,6 @@
       <span class="tag soft" id="mailTag"></span>
       <div class="mail" id="mailText"></div>
       <p class="note">見本のため、実際にはメールは送信されません。実運用ではメールや公式LINEで自動送信されます。</p>
-      <button class="btn ghost" id="goAdmin" type="button" hidden>店側の管理画面で登録内容を確認する</button>
     </div>
 
     <div class="card" id="schedCard">
@@ -313,49 +303,6 @@
     </div>
   </section>
 
-  <!-- ===== 店側管理画面 ===== -->
-  <section class="panel" id="admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
-    <div class="alert" id="alertBox"></div>
-    <div class="card" id="dash"></div>
-
-    <div class="card" id="filters">
-      <h2>案件を探す</h2>
-      <div class="frow">
-        <div>
-          <label for="fStatus">ステータス</label>
-          <select id="fStatus">
-            <option value="-1">すべて</option>
-            <option value="0">未対応</option>
-            <option value="1">対応中</option>
-            <option value="2">日程確定</option>
-            <option value="3">完了</option>
-          </select>
-        </div>
-        <div>
-          <label for="fSource">流入元</label>
-          <select id="fSource">
-            <option value="">すべて</option>
-            <option>Googleマップ</option>
-            <option>ポータルサイト</option>
-            <option>ホームページ</option>
-            <option>公式LINE</option>
-          </select>
-        </div>
-      </div>
-      <label for="fName">お名前で検索</label>
-      <input type="search" id="fName" placeholder="例：田中" autocomplete="off">
-      <div class="fbar">
-        <span class="fcount" id="fCount"></span>
-        <div class="fbtns">
-          <button type="button" class="chip" id="fOver" aria-pressed="false">24時間超のみ</button>
-          <button type="button" class="chip plain" id="fClear">条件をクリア</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="list"></div>
-    <button class="btn danger" id="reset" type="button">見本データに戻す</button>
-  </section>
 </main>
 
 <footer class="wrap">データはこのブラウザ内にのみ保存されます</footer>
@@ -506,7 +453,7 @@
     var pend='';
     if(x.status===1&&x.candidates.length){
       pend='<div class="pend"><b>提示中の候補（お客様の回答待ち）</b><ul>'+x.candidates.map(function(c,i){return '<li><span>候補'+(i+1)+'</span>'+esc(fmtDT(c.d,c.t))+'</li>';}).join('')+'</ul>'+
-        '<button type="button" class="btn ghost small" data-act="toCustomer" data-id="'+x.id+'">お客様画面で日程を選ぶ（確認用）</button></div>';
+        '</div>';
     }
     var prop=(x.status===0||x.status===1)?propHTML(x):'';
 
@@ -569,8 +516,9 @@
     var now=Date.now(),c=[0,0,0,0],over=0;
     data.forEach(function(x){c[x.status]++;if(isOver(x,now))over++;});
 
-    var tc=$('tabCnt');tc.textContent=c[0];tc.hidden=(c[0]===0);
+    var tc=$('tabCnt');if(tc){tc.textContent=c[0];tc.hidden=(c[0]===0);}
 
+    if($('list')){
     var ab=$('alertBox');
     if(c[0]>0){
       ab.className='alert'+(over?' hot':'');
@@ -598,7 +546,7 @@
     });
     $('fCount').textContent=rows.length+'件を表示（全'+data.length+'件）';
     $('list').innerHTML=rows.length?rows.map(function(x){return card(x,now);}).join(''):'<div class="empty">該当する案件はありません。条件をクリアしてください。</div>';
-
+    }
     renderSched();
   }
 
@@ -638,7 +586,7 @@
     pickId=x.id;selectedCand=-1;renderSched();showTab('customer');scrollToEl('schedCard');
   }
 
-  $('list').addEventListener('click',function(e){
+  if($('list'))$('list').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b||!b.dataset.id)return;
     var x=find(parseInt(b.dataset.id,10));if(!x)return;
     if(b.dataset.s!==undefined){
@@ -652,31 +600,31 @@
     var x=find(parseInt(t.dataset.id,10));if(!x)return;
     getDraft(x)[parseInt(t.dataset.i,10)][t.dataset.k]=t.value;
   }
-  $('list').addEventListener('input',onDraft);
-  $('list').addEventListener('change',onDraft);
-  $('list').addEventListener('toggle',function(e){
+  if($('list'))$('list').addEventListener('input',onDraft);
+  if($('list'))$('list').addEventListener('change',onDraft);
+  if($('list'))$('list').addEventListener('toggle',function(e){
     var t=e.target;
     if(t.matches&&t.matches('details.prop'))openProp[t.dataset.id]=t.open;
   },true);
 
-  $('alertBox').addEventListener('click',function(e){
+  if($('alertBox'))$('alertBox').addEventListener('click',function(e){
     if(!e.target.closest('#aOver'))return;
     onlyOver=!onlyOver;render();scrollToEl('filters');
   });
-  $('dash').addEventListener('click',function(e){
+  if($('dash'))$('dash').addEventListener('click',function(e){
     var t=e.target.closest('.stat');
     if(t){var f=t.dataset.f;fStatus=(fStatus===f)?'-1':f;render();scrollToEl('filters');return;}
     var p=e.target.closest('[data-period]');
     if(p){period=p.dataset.period;render();}
   });
-  $('fStatus').addEventListener('change',function(){fStatus=this.value;render();});
-  $('fSource').addEventListener('change',function(){fSource=this.value;render();});
-  $('fName').addEventListener('input',function(){fName=this.value.trim();render();});
-  $('fOver').addEventListener('click',function(){onlyOver=!onlyOver;render();});
-  $('fClear').addEventListener('click',function(){fStatus='-1';fSource='';fName='';onlyOver=false;$('fName').value='';render();});
+  if($('fStatus'))$('fStatus').addEventListener('change',function(){fStatus=this.value;render();});
+  if($('fSource'))$('fSource').addEventListener('change',function(){fSource=this.value;render();});
+  if($('fName'))$('fName').addEventListener('input',function(){fName=this.value.trim();render();});
+  if($('fOver'))$('fOver').addEventListener('click',function(){onlyOver=!onlyOver;render();});
+  if($('fClear'))$('fClear').addEventListener('click',function(){fStatus='-1';fSource='';fName='';onlyOver=false;$('fName').value='';render();});
 
   var rs=$('reset'),rt;
-  rs.addEventListener('click',function(){
+  if(rs)rs.addEventListener('click',function(){
     if(!rs.classList.contains('arm')){
       rs.classList.add('arm');rs.textContent='もう一度押すと、登録した案件が消えて初期化されます';
       clearTimeout(rt);rt=setTimeout(function(){rs.classList.remove('arm');rs.textContent='見本データに戻す';},4000);
@@ -716,7 +664,7 @@
     var opts=schedOptions(),wrap=$('schedPickWrap'),body=$('schedBody');
     if(!opts.length){
       wrap.hidden=true;
-      body.innerHTML='<div class="empty">日程の候補はまだ届いていません。<br>店側の管理画面で候補日時を提示すると、ここに表示されます。</div>';
+      body.innerHTML='<div class="empty">日程の候補はまだ届いていません。<br>店舗から候補日時が届くと、ここに表示されます。</div>';
       return;
     }
     wrap.hidden=false;
@@ -742,7 +690,7 @@
     x.confirmed={d:c.d,t:c.t};x.confirmedAt=Date.now();x.status=2;
     justConfirmed=x.id;selectedCand=-1;
     save();render();
-    toast('日程を確定しました。管理画面は「日程確定」に変わります');
+    toast('日程を確定しました');
   });
 
   /* ---------- お客様: フォームと自動返信メール ---------- */
@@ -764,10 +712,10 @@
     var tag=$('mailTag'),card=$('mailCard');
     if(mailMode==='sent'){
       tag.textContent='自動返信メールを送信しました（想定）';tag.className='tag';
-      $('mailText').textContent=sentMail;$('goAdmin').hidden=false;card.classList.add('sent');
+      $('mailText').textContent=sentMail;if($('goAdmin'))$('goAdmin').hidden=false;card.classList.add('sent');
     }else{
       tag.textContent='送信前のプレビュー（入力に合わせて変わります）';tag.className='tag soft';
-      $('mailText').textContent=buildMail(formVals(),null);$('goAdmin').hidden=true;card.classList.remove('sent');
+      $('mailText').textContent=buildMail(formVals(),null);if($('goAdmin'))$('goAdmin').hidden=true;card.classList.remove('sent');
     }
   }
   function onFormEdit(){mailMode='live';updateMail();}
@@ -792,10 +740,10 @@
     render();updateMail();
     $('form').reset();dateEl.value=addDays(3);
     scrollToEl('mailCard');
-    toast('送信しました。管理画面に案件が登録されました');
+    toast('送信しました。受付が完了しました');
   });
 
-  $('goAdmin').addEventListener('click',function(){
+  if($('goAdmin'))$('goAdmin').addEventListener('click',function(){
     fStatus='0';fSource='';fName='';onlyOver=false;$('fName').value='';
     render();showTab('admin');
     if(lastAdded)scrollToEl('card-'+lastAdded);
