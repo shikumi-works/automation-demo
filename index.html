@@ -64,31 +64,54 @@ details p{margin:10px 0 2px;font-size:.92rem;color:#41565a}
 @media(min-width:600px){.feat{grid-template-columns:1fr 1fr}}
 .feat div{background:#fff;border:1px solid #dbe5e5;border-radius:12px;padding:14px 16px;font-size:.92rem}
 .feat b{color:#0f766e;display:block;margin-bottom:4px}
+.feat b i{font-style:normal;color:#b45309;margin-right:8px;font-size:.85rem;letter-spacing:.06em}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.22em;color:#b45309;margin-bottom:6px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.badges span{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:700}
+.pain li.big{font-size:1.02rem;padding:18px;border-left:5px solid #b45309}
+.monitor .arrow{font-size:1.15rem;font-weight:700;margin:8px 0}
+.monitor .arrow s{color:#8a6d4f;font-weight:400}
+.monitor .arrow b{color:#b45309;font-size:1.35rem}
+.sticky{display:none}
+@media(max-width:719px){
+.sticky{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);border-top:1px solid #dbe5e5;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.sticky a{text-align:center;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 8px;border-radius:10px}
+.sticky a.primary{background:#0f766e;color:#fff}
+.sticky a.ghost{background:#fff;color:#0f766e;border:1.5px solid #0f766e}
+.wrap{padding-bottom:96px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="hero">
 <div class="kicker">地域密着型サービス業のための業務自動化</div>
-<h1>見積もりと問い合わせ対応を、<br>仕組みに任せませんか。</h1>
-<p>お客様がスマホで選ぶだけで概算金額が出て、そのまま申し込める。問い合わせには即時返信が届き、台帳に自動で記録される。受付・計算・返信・記録を自動化し、人は最終確認と接客に集中できる形にします。</p>
+<h1>見積もりの電話対応と、<br>夜の取りこぼしを、<br>仕組みで減らしませんか。</h1>
+<p>作業中に鳴る「いくらかかる？」の電話。夜中に来て、朝気づいたら他店に取られていた問い合わせ。その受付・計算・返信・記録を仕組みに任せて、人は最終確認と接客だけに集中できる形にします。</p>
 <div class="cta">
 <a class="primary" href="./industries/">業種別の見本を触ってみる</a>
 <a class="ghost" href="#price">料金を見る</a>
 </div>
+<div class="badges">
+<span>専用サーバーの契約不要</span>
+<span>無料利用枠内では固定費ゼロ</span>
+<span>料金は店舗自身で変更OK</span>
+</div>
 </header>
 
 <section>
-<h2>こんな悩みはありませんか</h2>
+<div class="eyebrow">PROBLEM</div>
+<h2>こんな場面、ありませんか</h2>
 <ul class="pain">
-<li><b>見積もりの電話対応に時間を取られる。</b>内容を聞き取り、料金表を見ながら計算して、金額を返信する。現場作業の合間に何度も中断される。</li>
-<li><b>夜間・休日の問い合わせを取りこぼす。</b>営業時間外は返信できず、その間に他店へ流れてしまう。</li>
-<li><b>返信が遅れて競合に先を越される。</b>メールに気づくのが翌日になり、先に返した店に案件を取られる。</li>
-<li><b>誰が対応したか分からない。</b>二重対応や、未対応のまま放置が起きる。</li>
+<li class="big"><b>作業の真っ最中に、見積もりの電話。</b>手を止めて内容を聞き取り、料金表を見ながら計算して、金額を答える。1日に何度もこれで中断される。</li>
+<li class="big"><b>夜中に来た問い合わせ、朝見たら他店に取られてた。</b>営業時間外は返信できない。その間に先に返した店が受注している。</li>
+<li><b>返信が翌日になって、先を越される。</b>メールに気づくのが遅れて、案件を逃す。</li>
+<li><b>誰が対応したか分からない。</b>二重に連絡したり、未対応のまま放置したりする。</li>
 </ul>
 </section>
 
 <section>
+<div class="eyebrow">SOLUTION 01</div>
 <h2>自動概算見積もりシステム</h2>
 <p class="lead">お客様が箇所・台数・オプションを選ぶだけで、割引・出張費・消費税込みの概算金額と内訳がその場で表示され、そのまま申し込めます。</p>
 <div class="vs">
@@ -120,6 +143,7 @@ details p{margin:10px 0 2px;font-size:.92rem;color:#41565a}
 </section>
 
 <section>
+<div class="eyebrow">SOLUTION 02</div>
 <h2>問い合わせ対応の自動化</h2>
 <p class="lead">問い合わせが来た瞬間に即時返信を送り、台帳へ自動記録。未対応アラート、日程調整、前日のリマインドまでを自動化します。</p>
 <div class="vs">
@@ -151,6 +175,7 @@ details p{margin:10px 0 2px;font-size:.92rem;color:#41565a}
 </section>
 
 <section>
+<div class="eyebrow">SAMPLES</div>
 <h2>業種に合わせて作ります</h2>
 <p class="lead">業種ごとに質問項目と計算ルールを変えた型を用意しています。会社ごとに料金表・対応エリア・割引などを差し替えて、設定済みの状態で納品します。自分の業種の見本を触ってみてください。</p>
 <div class="grid">
@@ -168,18 +193,20 @@ details p{margin:10px 0 2px;font-size:.92rem;color:#41565a}
 </section>
 
 <section>
+<div class="eyebrow">FEATURES</div>
 <h2>このサービスの特徴</h2>
 <div class="feat">
-<div><b>業種特化</b>あなたの業種の料金ルールに合わせた質問項目と計算で作ります。汎用ツールの設定に悩む必要はありません。</div>
-<div><b>設定済み納品</b>料金表の反映から動作確認まで済ませた状態でお渡しします。受け取ってすぐ使い始められます。</div>
-<div><b>店舗自身で料金変更</b>料金改定のたびに依頼しなくても、店側で料金表を変更できる形にします。</div>
-<div><b>申し込みまで一元化</b>見積もり表示で終わらず、申し込み受付・台帳記録・店舗への通知までつながります（プランにより範囲が異なります）。</div>
-<div><b>専用サーバーの契約不要</b>あなたのGoogleアカウントの中で完結する構成です。サーバー代はかかりません。</div>
-<div><b>無料利用枠内では固定費ゼロ</b>月額制サービスと違い、買い切りです。無料利用枠の範囲では月々の固定費はかかりません（有料プランを使う場合は別途）。</div>
+<div><b><i>01</i>業種特化</b>ハウスクリーニングなら箇所と台数、外壁塗装なら坪数と塗料。業種ごとの料金ルールに合わせた質問と計算で作るので、汎用ツールの設定で悩むことはありません。</div>
+<div><b><i>02</i>設定済み納品</b>料金表の反映から動作確認まで済ませてお渡しします。受け取ったその日から使えます。</div>
+<div><b><i>03</i>店舗自身で料金変更</b>値上げやキャンペーンのたびに依頼しなくて済むよう、店側で料金表を書き換えられる形にします。</div>
+<div><b><i>04</i>申し込みまで一元化</b>金額が出て終わりではなく、申し込み受付・台帳記録・店舗への通知までつながります（プランにより範囲が異なります）。</div>
+<div><b><i>05</i>専用サーバーの契約不要</b>あなたのGoogleアカウントの中で完結する構成です。サーバー代はかかりません。</div>
+<div><b><i>06</i>無料利用枠内では固定費ゼロ</b>月額制ではなく買い切りです。無料利用枠の範囲では月々の固定費はかかりません（有料プランを使う場合は別途）。</div>
 </div>
 </section>
 
 <section id="price">
+<div class="eyebrow">PRICE</div>
 <h2>料金</h2>
 <h3>自動概算見積もりシステム</h3>
 <table>
@@ -195,14 +222,16 @@ details p{margin:10px 0 2px;font-size:.92rem;color:#41565a}
 <tr><td>日程調整付き</td><td>基本＋候補日時の提示・確定＋前日リマインド</td><td class="price">80,000円</td></tr>
 </table>
 <div class="monitor">
-<b>モニター価格（先着3件ずつ）</b><br>
-見積もり 基本プラン <span class="price">19,800円</span>（通常29,800円）／ 問い合わせ 基本プラン <span class="price">35,000円</span>（通常50,000円）。<br>
+<b>モニター価格（先着3件ずつ）</b>
+<div class="arrow">見積もり 基本プラン　<s>29,800円</s> → <b>19,800円</b></div>
+<div class="arrow">問い合わせ 基本プラン　<s>50,000円</s> → <b>35,000円</b></div>
 導入事例としてご協力いただける方を対象に、通常価格よりお安く提供します。
 </div>
 <p class="note">※ 月額3,880円程度の月額制フォームサービスと比べると、買い切り50,000円は単純計算で約13ヶ月分です。それ以降は無料利用枠内では固定費ゼロで運用できます。機能・サポート範囲はサービスにより異なります。</p>
 </section>
 
 <section>
+<div class="eyebrow">FLOW</div>
 <h2>導入の流れ</h2>
 <ol class="steps">
 <li><b>ご相談・ヒアリング</b>：業種、料金表、対応エリア、受付の流れを伺います。対応可否を確認してから進めます。</li>
@@ -214,6 +243,7 @@ details p{margin:10px 0 2px;font-size:.92rem;color:#41565a}
 </section>
 
 <section>
+<div class="eyebrow">FAQ</div>
 <h2>よくある質問</h2>
 <details>
 <summary>サーバーは必要ですか？</summary>
@@ -254,6 +284,10 @@ details p{margin:10px 0 2px;font-size:.92rem;color:#41565a}
 </div>
 
 <p class="note">※ 本ページの見本は、入力内容がこのブラウザ内でのみ使われ、外部に送信されません。実運用では店側画面に認証を付け、お客様には見えない形で運用します。</p>
+</div>
+<div class="sticky">
+<a class="primary" href="./industries/">業種別の見本を触る</a>
+<a class="ghost" href="#price">料金を見る</a>
 </div>
 </body>
 </html>
