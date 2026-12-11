@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エアコン取付・移設 自動概算見積もり 見本</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3f7f7;color:#1f2d2d}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.25rem;margin:0 0 4px}
+.shop{color:#0f766e;font-weight:700;font-size:.9rem}
+p.lead{color:#5f7272;line-height:1.7;font-size:.92rem}
+.card{background:#fff;border:1px solid #dbe5e5;border-radius:14px;padding:16px;margin:14px 0}
+.card h2{font-size:1rem;margin:0 0 10px;color:#0f766e}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef3f3}
+.item:last-child{border-bottom:none}
+.item .nm{flex:1;font-size:.95rem}
+.item .pr{color:#5f7272;font-size:.85rem;display:block;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid #0f766e;background:#fff;color:#0f766e;font-size:1.1rem;cursor:pointer}
+.qty b{min-width:2.2em;text-align:center}
+.opts{padding:2px 0 10px 4px;font-size:.88rem;color:#41565a}
+.opts label{display:block;padding:3px 0}
+select,input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d8d8;border-radius:8px;font-size:1rem;margin:4px 0 10px;background:#fff}
+label.fl{font-size:.88rem;font-weight:600}
+.line{display:flex;justify-content:space-between;padding:5px 0;font-size:.92rem}
+.total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;border-top:2px solid #0f766e;margin-top:8px;padding-top:10px}
+.range{font-size:1.2rem;font-weight:700;color:#0f766e;text-align:center;padding:8px 0}
+button.submit{width:100%;padding:14px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+.note{font-size:.82rem;color:#5f7272;line-height:1.7}
+.done{display:none;background:#e6f4f1;border:1px solid #0f766e;border-radius:14px;padding:16px;margin:14px 0}
+a.back{color:#0f766e;font-size:.9rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 業種一覧へ</a>
+<p class="shop">あおぞら空調サービス（架空）</p>
+<h1>エアコン取付・移設 自動概算見積もり</h1>
+<p class="lead">台数と追加工事を選ぶだけで、割引・出張費・税込みの概算金額がその場で出ます。そのまま申し込めます。</p>
+<div class="card"><h2>内容を選ぶ</h2><div id="menu"></div></div>
+<div class="card"><h2>概算金額</h2><div id="lines"></div>
+<div class="total" id="total"></div>
+<p class="note">※ 料金は仮の料金表です。表示は概算であり、正式な金額は内容確認後にご案内します。</p>
+<ul class="note"><li>配管の長さや壁の材質により、現場で金額が変わる場合があります。</li><li>繁忙期（6〜8月）は日程のご希望に添えない場合があります。</li></ul></div>
+<div class="card"><h2>お申し込み</h2>
+<label class="fl">お名前</label><input type="text" id="f-name" autocomplete="name">
+<label class="fl">電話番号</label><input type="tel" id="f-tel" autocomplete="tel">
+<label class="fl">メールアドレス</label><input type="email" id="f-email" autocomplete="email">
+<label class="fl">希望日</label><input type="date" id="f-date">
+<label class="fl">ご要望・補足</label><textarea id="f-msg" rows="3"></textarea>
+<button class="submit" type="button" onclick="submitForm()">この内容で申し込む</button>
+<p class="note">※ 見本のため、入力内容はこのブラウザ内でのみ使われ、外部に送信されません。</p>
+</div>
+<div class="done" id="done"></div>
+</div>
+<script>
+var CONFIG={"slug": "aircon", "name": "エアコン取付・移設", "shop": "あおぞら空調サービス（架空）", "lead": "台数と追加工事を選ぶだけで、割引・出張費・税込みの概算金額がその場で出ます。そのまま申し込めます。", "items": [{"id": "install", "name": "標準取付工事", "unit": "台", "price": 15000, "options": [{"id": "cover", "name": "配管カバー", "price": 3000}, {"id": "hole", "name": "壁の穴あけ", "price": 3500}, {"id": "high", "name": "高所作業", "price": 5000}]}, {"id": "move", "name": "移設（取り外し＋取付）", "unit": "台", "price": 22000, "options": [{"id": "cover", "name": "配管カバー", "price": 3000}, {"id": "gas", "name": "ガス補充", "price": 8000}]}, {"id": "remove", "name": "取り外しのみ", "unit": "台", "price": 6000}, {"id": "pipe", "name": "配管延長", "unit": "m", "price": 4000}, {"id": "outdoor", "name": "室外機 屋根置き・吊り下げ", "unit": "台", "price": 8000}], "discount": {"basis": "qty", "tiers": [{"count": 2, "rate": 0.05}, {"count": 3, "rate": 0.1}]}, "travel": {"fee": 3000, "freeOver": 30000}, "weekendFee": 3000, "notes": ["配管の長さや壁の材質により、現場で金額が変わる場合があります。", "繁忙期（6〜8月）は日程のご希望に添えない場合があります。"]};
+
+function calcEstimate(cfg, st){
+  var lines=[], subtotal=0, kinds=0, qtyTotal=0;
+  cfg.items.forEach(function(it){
+    var q=(st.qty&&st.qty[it.id])||0;
+    if(q>0){ kinds++; qtyTotal+=q;
+      var amt=it.price*q; subtotal+=amt;
+      lines.push({name:it.name+" × "+q+it.unit, amount:amt});
+      (it.options||[]).forEach(function(op){
+        if(st.opts&&st.opts[it.id]&&st.opts[it.id].indexOf(op.id)>=0){
+          var oa=op.price*q; subtotal+=oa;
+          lines.push({name:"　└ "+op.name+" × "+q, amount:oa});
+        }
+      });
+    }
+  });
+  var discount=0, rate=0;
+  if(cfg.discount){
+    var basis = cfg.discount.basis==="qty" ? qtyTotal : kinds;
+    cfg.discount.tiers.forEach(function(t){ if(basis>=t.count) rate=t.rate; });
+    discount=Math.floor(subtotal*rate);
+    if(discount>0) lines.push({name:"割引（"+Math.round(rate*100)+"%）", amount:-discount});
+  }
+  var afterDiscount=subtotal-discount;
+  var surcharge=0;
+  (cfg.selects||[]).forEach(function(sel){
+    var idx=(st.selects&&st.selects[sel.id])||0;
+    var ch=sel.choices[idx];
+    if(ch.rate){ var s=Math.floor(afterDiscount*ch.rate); surcharge+=s;
+      if(s>0) lines.push({name:sel.name+"："+ch.label, amount:s}); }
+    else if(ch.fee){ surcharge+=ch.fee;
+      lines.push({name:sel.name+"："+ch.label, amount:ch.fee}); }
+  });
+  var travel=0;
+  if(cfg.travel && subtotal>0 && afterDiscount<cfg.travel.freeOver){
+    travel=cfg.travel.fee;
+    lines.push({name:"出張費", amount:travel});
+  }
+  var weekend=0;
+  if(st.weekend && cfg.weekendFee && subtotal>0){
+    weekend=cfg.weekendFee;
+    lines.push({name:"土日料金", amount:weekend});
+  }
+  var base=afterDiscount+surcharge+travel+weekend;
+  var minAdjust=0;
+  if(cfg.minCharge && subtotal>0 && base<cfg.minCharge){
+    minAdjust=cfg.minCharge-base; base=cfg.minCharge;
+    lines.push({name:"最低料金への調整", amount:minAdjust});
+  }
+  var tax=Math.floor(base*0.1);
+  return {lines:lines, subtotal:subtotal, discount:discount, surcharge:surcharge,
+          travel:travel, weekend:weekend, base:base, tax:tax, total:base+tax};
+}
+function calcRange(cfg, st){
+  var tsubo=Math.max(0, st.tsubo||0);
+  var grade=cfg.grades[st.grade||0];
+  var scaffold=cfg.scaffolds[st.scaffold||0];
+  var low=tsubo*grade.low, high=tsubo*grade.high;
+  var lines=[{name:"外壁塗装 "+tsubo+"坪（"+grade.label+"）",
+              amountLow:low, amountHigh:high}];
+  low+=scaffold.fee; high+=scaffold.fee;
+  lines.push({name:"足場代（"+scaffold.label+"）", amountLow:scaffold.fee, amountHigh:scaffold.fee});
+  if(st.roof){ var rl=tsubo*cfg.roof.low, rh=tsubo*cfg.roof.high;
+    low+=rl; high+=rh;
+    lines.push({name:"屋根塗装 "+tsubo+"坪", amountLow:rl, amountHigh:rh}); }
+  (cfg.extras||[]).forEach(function(ex){
+    if(st.extras&&st.extras.indexOf(ex.id)>=0){
+      low+=ex.fee; high+=ex.fee;
+      lines.push({name:ex.name, amountLow:ex.fee, amountHigh:ex.fee});
+    }
+  });
+  return {lines:lines, baseLow:low, baseHigh:high,
+          totalLow:low+Math.floor(low*0.1), totalHigh:high+Math.floor(high*0.1)};
+}
+
+
+var state={qty:{},opts:{},selects:{},weekend:false,tsubo:30,grade:1,scaffold:1,roof:false,extras:[]};
+function yen(n){return "¥"+n.toLocaleString("ja-JP");}
+function render(){
+  var box=document.getElementById("lines"); box.innerHTML="";
+  if(CONFIG.mode==="range"){
+    var r=calcRange(CONFIG,state);
+    r.lines.forEach(function(l){
+      var d=document.createElement("div"); d.className="line";
+      d.innerHTML="<span></span><span></span>";
+      d.children[0].textContent=l.name;
+      d.children[1].textContent=yen(l.amountLow)+"〜"+yen(l.amountHigh);
+      box.appendChild(d);
+    });
+    document.getElementById("total").textContent=
+      "概算 "+yen(r.totalLow)+" 〜 "+yen(r.totalHigh)+"（税込）";
+    return r;
+  }
+  var r=calcEstimate(CONFIG,state);
+  if(r.lines.length===0){
+    box.innerHTML='<div class="line"><span>メニューを選んでください</span><span>¥0</span></div>';
+  }
+  r.lines.forEach(function(l){
+    var d=document.createElement("div"); d.className="line";
+    d.innerHTML="<span></span><span></span>";
+    d.children[0].textContent=l.name;
+    d.children[1].textContent=(l.amount<0?"−":"")+yen(Math.abs(l.amount));
+    box.appendChild(d);
+  });
+  var t=document.createElement("div"); t.className="line";
+  t.innerHTML="<span>消費税（10%）</span><span>"+yen(r.tax)+"</span>";
+  box.appendChild(t);
+  document.getElementById("total").textContent="概算合計 "+yen(r.total)+"（税込）";
+  return r;
+}
+function buildForm(){
+  var host=document.getElementById("menu");
+  if(CONFIG.mode==="range"){
+    host.innerHTML=
+      '<label class="fl">延床面積（坪）</label>'+
+      '<input type="number" id="tsubo" min="1" max="300" value="30">'+
+      '<label class="fl">塗料グレード</label><select id="grade"></select>'+
+      '<label class="fl">建物の階数（足場）</label><select id="scaffold"></select>'+
+      '<div class="opts"><label><input type="checkbox" id="roof"> 屋根塗装も含める</label></div>'+
+      '<div class="opts" id="extras"></div>';
+    var g=document.getElementById("grade");
+    CONFIG.grades.forEach(function(x,i){var o=document.createElement("option");
+      o.value=i;o.textContent=x.label;g.appendChild(o);});
+    g.value=1;
+    var s=document.getElementById("scaffold");
+    CONFIG.scaffolds.forEach(function(x,i){var o=document.createElement("option");
+      o.value=i;o.textContent=x.label;s.appendChild(o);});
+    s.value=1;
+    var ex=document.getElementById("extras");
+    (CONFIG.extras||[]).forEach(function(x){
+      var l=document.createElement("label");
+      l.innerHTML='<input type="checkbox"> ';
+      l.appendChild(document.createTextNode(x.name+"（"+yen(x.fee)+"）"));
+      l.querySelector("input").addEventListener("change",function(e){
+        if(e.target.checked) state.extras.push(x.id);
+        else state.extras=state.extras.filter(function(v){return v!==x.id;});
+        render();
+      });
+      ex.appendChild(l);
+    });
+    document.getElementById("tsubo").addEventListener("input",function(e){
+      state.tsubo=parseFloat(e.target.value)||0; render();});
+    g.addEventListener("change",function(e){state.grade=+e.target.value;render();});
+    s.addEventListener("change",function(e){state.scaffold=+e.target.value;render();});
+    document.getElementById("roof").addEventListener("change",function(e){
+      state.roof=e.target.checked;render();});
+    return;
+  }
+  CONFIG.items.forEach(function(it){
+    state.qty[it.id]=0; state.opts[it.id]=[];
+    var row=document.createElement("div"); row.className="item";
+    row.innerHTML='<div class="nm"></div><div class="qty">'+
+      '<button type="button" aria-label="減らす">−</button><b>0'+it.unit+'</b>'+
+      '<button type="button" aria-label="増やす">＋</button></div>';
+    row.querySelector(".nm").innerHTML="";
+    row.querySelector(".nm").appendChild(document.createTextNode(it.name));
+    var pr=document.createElement("span"); pr.className="pr";
+    pr.textContent=yen(it.price)+"／"+it.unit+"（税抜）";
+    row.querySelector(".nm").appendChild(pr);
+    var btns=row.querySelectorAll("button"), label=row.querySelector("b");
+    btns[0].addEventListener("click",function(){
+      state.qty[it.id]=Math.max(0,state.qty[it.id]-1);
+      label.textContent=state.qty[it.id]+it.unit; render();});
+    btns[1].addEventListener("click",function(){
+      state.qty[it.id]=Math.min(99,state.qty[it.id]+1);
+      label.textContent=state.qty[it.id]+it.unit; render();});
+    host.appendChild(row);
+    if(it.options&&it.options.length){
+      var od=document.createElement("div"); od.className="opts";
+      it.options.forEach(function(op){
+        var l=document.createElement("label");
+        l.innerHTML='<input type="checkbox"> ';
+        l.appendChild(document.createTextNode(
+          op.name+"（＋"+yen(op.price)+"／"+it.unit+"）"));
+        l.querySelector("input").addEventListener("change",function(e){
+          if(e.target.checked) state.opts[it.id].push(op.id);
+          else state.opts[it.id]=state.opts[it.id].filter(function(v){return v!==op.id;});
+          render();
+        });
+        od.appendChild(l);
+      });
+      host.appendChild(od);
+    }
+  });
+  (CONFIG.selects||[]).forEach(function(sel){
+    state.selects[sel.id]=0;
+    var l=document.createElement("label"); l.className="fl";
+    l.textContent=sel.name; host.appendChild(l);
+    var s=document.createElement("select");
+    sel.choices.forEach(function(ch,i){
+      var o=document.createElement("option"); o.value=i;
+      o.textContent=ch.label; s.appendChild(o);
+    });
+    s.addEventListener("change",function(e){
+      state.selects[sel.id]=+e.target.value; render();});
+    host.appendChild(s);
+  });
+  if(CONFIG.weekendFee){
+    var od=document.createElement("div"); od.className="opts";
+    var l=document.createElement("label");
+    l.innerHTML='<input type="checkbox"> ';
+    l.appendChild(document.createTextNode("土日祝の作業（＋"+yen(CONFIG.weekendFee)+"）"));
+    l.querySelector("input").addEventListener("change",function(e){
+      state.weekend=e.target.checked; render();});
+    od.appendChild(l); host.appendChild(od);
+  }
+}
+function submitForm(){
+  var name=document.getElementById("f-name").value.trim();
+  var tel=document.getElementById("f-tel").value.trim();
+  if(!name||!tel){ alert("お名前と電話番号を入力してください"); return; }
+  var r=render();
+  var rec={at:new Date().toISOString(), name:name, tel:tel,
+    email:document.getElementById("f-email").value.trim(),
+    date:document.getElementById("f-date").value,
+    msg:document.getElementById("f-msg").value.trim(),
+    total:(CONFIG.mode==="range"?[r.totalLow,r.totalHigh]:r.total)};
+  try{
+    var key="demo-"+CONFIG.slug;
+    var arr=JSON.parse(localStorage.getItem(key)||"[]");
+    arr.push(rec); localStorage.setItem(key,JSON.stringify(arr));
+  }catch(e){}
+  var d=document.getElementById("done");
+  d.style.display="block";
+  d.textContent="お申し込みを受け付けました（見本のため実際の送信は行われません）。"+
+    "担当者より折り返しご連絡し、最終金額をご案内します。";
+  d.scrollIntoView({behavior:"smooth"});
+}
+if(typeof document!=="undefined"){
+  document.addEventListener("DOMContentLoaded",function(){ buildForm(); render(); });
+}
+
+</script>
+</body>
+</html>

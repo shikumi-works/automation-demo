@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業種別 自動概算見積もり 見本一覧</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3f7f7;color:#1f2d2d}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.25rem;margin:0 0 4px}
+.shop{color:#0f766e;font-weight:700;font-size:.9rem}
+p.lead{color:#5f7272;line-height:1.7;font-size:.92rem}
+.card{background:#fff;border:1px solid #dbe5e5;border-radius:14px;padding:16px;margin:14px 0}
+.card h2{font-size:1rem;margin:0 0 10px;color:#0f766e}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef3f3}
+.item:last-child{border-bottom:none}
+.item .nm{flex:1;font-size:.95rem}
+.item .pr{color:#5f7272;font-size:.85rem;display:block;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid #0f766e;background:#fff;color:#0f766e;font-size:1.1rem;cursor:pointer}
+.qty b{min-width:2.2em;text-align:center}
+.opts{padding:2px 0 10px 4px;font-size:.88rem;color:#41565a}
+.opts label{display:block;padding:3px 0}
+select,input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9d8d8;border-radius:8px;font-size:1rem;margin:4px 0 10px;background:#fff}
+label.fl{font-size:.88rem;font-weight:600}
+.line{display:flex;justify-content:space-between;padding:5px 0;font-size:.92rem}
+.total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;border-top:2px solid #0f766e;margin-top:8px;padding-top:10px}
+.range{font-size:1.2rem;font-weight:700;color:#0f766e;text-align:center;padding:8px 0}
+button.submit{width:100%;padding:14px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+.note{font-size:.82rem;color:#5f7272;line-height:1.7}
+.done{display:none;background:#e6f4f1;border:1px solid #0f766e;border-radius:14px;padding:16px;margin:14px 0}
+a.back{color:#0f766e;font-size:.9rem;text-decoration:none}
+
+.card b{font-size:1.05rem;color:#0f766e}
+.card span{display:block;margin-top:6px;color:#5f7272;font-size:.9rem;line-height:1.6}
+.links{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.links a{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:600;font-size:.92rem;padding:11px 8px;border-radius:10px}
+.links a.cust{background:#0f766e;color:#fff}
+.links a.adm{background:#fff;color:#0f766e;border:1.5px solid #0f766e}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← トップへ</a>
+<h1>業種別 自動概算見積もり 見本</h1>
+<p class="lead">業種ごとに質問項目と計算ルールを変えた型の見本です。料金・社名はすべて架空で、料金表は仮置きです。会社ごとに料金表・対応エリア・割引などを差し替えて納品します。</p>
+<div class="card"><b>ハウスクリーニング</b>
+<span>既存の見本です。箇所・台数・オプション、複数箇所割引、出張費、土日料金に対応しています。</span>
+<div class="links"><a class="cust" href="../estimate/">お客様画面を見る</a>
+<a class="adm" href="../estimate/admin/">店側画面を見る</a></div></div><div class="card"><b>エアコン取付・移設</b>
+<span>台数と追加工事を選ぶだけで、割引・出張費・税込みの概算金額がその場で出ます。そのまま申し込めます。</span>
+<div class="links"><a class="cust" href="./aircon/">お客様画面を見る</a></div></div><div class="card"><b>外壁・屋根塗装</b>
+<span>坪数と塗料グレードから概算の金額レンジを表示します。正確な金額は無料の現地調査でご案内します。</span>
+<div class="links"><a class="cust" href="./painting/">お客様画面を見る</a></div></div><div class="card"><b>害虫駆除</b>
+<span>駆除したい害虫と数量を選ぶだけで、概算金額がその場で出ます。そのまま申し込めます。</span>
+<div class="links"><a class="cust" href="./pest/">お客様画面を見る</a></div></div><div class="card"><b>不用品回収・遺品整理</b>
+<span>品目と数量、またはトラック積み放題プランを選ぶだけで、概算金額がその場で出ます。</span>
+<div class="links"><a class="cust" href="./junk/">お客様画面を見る</a></div></div><div class="card"><b>庭木剪定・造園</b>
+<span>木の大きさと本数を選ぶだけで、概算金額がその場で出ます。そのまま申し込めます。</span>
+<div class="links"><a class="cust" href="./garden/">お客様画面を見る</a></div></div><div class="card"><b>鍵・水回りの駆けつけ</b>
+<span>お困りの内容を選ぶだけで、時間帯料金込みの概算金額がその場で出ます。</span>
+<div class="links"><a class="cust" href="./emergency/">お客様画面を見る</a></div></div><div class="card"><b>小規模引越し・単身引越し</b>
+<span>プランと距離を選ぶだけで、概算金額がその場で出ます。そのまま申し込めます。</span>
+<div class="links"><a class="cust" href="./moving/">お客様画面を見る</a></div></div><div class="card"><b>車の板金塗装</b>
+<span>修理したい部位を選ぶだけで、概算金額がその場で出ます。そのまま申し込めます。</span>
+<div class="links"><a class="cust" href="./carbody/">お客様画面を見る</a></div></div>
+<p class="note">※ 見本のため、入力内容はこのブラウザ内でのみ使われ、外部に送信されません。</p>
+</div>
+</body>
+</html>

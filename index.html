@@ -3,43 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>業務自動化システム 見本</title>
+<title>地域密着型サービス業のための業務自動化｜自動概算見積もり・問い合わせ対応</title>
+<meta name="description" content="見積もりの電話対応と問い合わせの取りこぼしを減らす仕組みを、業種に合わせて設定済みで納品します。専用サーバーの契約不要、無料利用枠内では固定費ゼロ。">
 <style>
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3f7f7;color:#1f2d2d}
-.wrap{max-width:640px;margin:0 auto;padding:24px 16px}
-h1{font-size:1.3rem}
-p{color:#5f7272;line-height:1.7}
-.card{background:#fff;border:1px solid #dbe5e5;border-radius:14px;padding:18px;margin:14px 0}
-.card b{font-size:1.05rem;color:#0f766e}
-.card span{display:block;margin-top:6px;color:#5f7272;font-size:.9rem;line-height:1.6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3f7f7;color:#1f2d2d;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.hero{background:linear-gradient(160deg,#0f766e,#115e59);color:#fff;margin:0 -16px;padding:44px 20px 36px;text-align:center}
+.hero .kicker{font-size:.85rem;font-weight:700;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:1.55rem;line-height:1.45;margin:12px 0}
+.hero p{margin:0 auto;max-width:560px;font-size:.95rem;opacity:.95}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.cta a{display:inline-block;text-decoration:none;font-weight:700;font-size:.95rem;padding:13px 20px;border-radius:999px}
+.cta a.primary{background:#fff;color:#0f766e}
+.cta a.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+section{margin-top:36px}
+h2{font-size:1.2rem;color:#0f766e;border-left:5px solid #0f766e;padding-left:10px;margin:0 0 14px}
+h3{font-size:1.02rem;margin:0 0 6px}
+.lead{color:#41565a;font-size:.95rem}
+.card{background:#fff;border:1px solid #dbe5e5;border-radius:14px;padding:18px;margin:12px 0}
+.pain{list-style:none;padding:0;margin:0}
+.pain li{background:#fff;border:1px solid #dbe5e5;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:.95rem}
+.pain li b{color:#b45309}
+.vs{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.vs{grid-template-columns:1fr 1fr}}
+.vs .col{border-radius:14px;padding:16px}
+.vs .before{background:#fdf2e9;border:1px solid #f0dcc8}
+.vs .after{background:#e6f4f1;border:1px solid #bfe3db}
+.vs .col h4{margin:0 0 8px;font-size:.95rem}
+.vs .before h4{color:#b45309}
+.vs .after h4{color:#0f766e}
+.vs ul{margin:0;padding-left:1.2em;font-size:.9rem}
 .links{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .links a{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:600;font-size:.92rem;padding:11px 8px;border-radius:10px}
 .links a.cust{background:#0f766e;color:#fff}
 .links a.adm{background:#fff;color:#0f766e;border:1.5px solid #0f766e}
-.note{font-size:.82rem;color:#5f7272;margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.grid a{display:block;background:#fff;border:1px solid #dbe5e5;border-radius:12px;padding:14px 12px;text-decoration:none;color:#1f2d2d;font-weight:600;font-size:.92rem;text-align:center}
+.grid a span{display:block;font-weight:400;color:#5f7272;font-size:.8rem;margin-top:4px;line-height:1.5}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dbe5e5;border-radius:12px;overflow:hidden;font-size:.92rem}
+th,td{padding:11px 12px;border-bottom:1px solid #eef3f3;text-align:left;vertical-align:top}
+th{background:#e6f4f1;color:#0f766e}
+tr:last-child td{border-bottom:none}
+.price{font-weight:700;white-space:nowrap}
+.monitor{background:#fff7ed;border:1.5px solid #f59e0b;border-radius:14px;padding:16px;margin:14px 0}
+.monitor b{color:#b45309}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0}
+.steps li{background:#fff;border:1px solid #dbe5e5;border-radius:12px;padding:14px 16px 14px 54px;margin:10px 0;position:relative;font-size:.95rem}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#0f766e;color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:.9rem}
+details{background:#fff;border:1px solid #dbe5e5;border-radius:12px;padding:14px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;font-size:.95rem}
+details p{margin:10px 0 2px;font-size:.92rem;color:#41565a}
+.final{background:#0f766e;color:#fff;border-radius:16px;padding:28px 20px;text-align:center;margin-top:40px}
+.final h2{color:#fff;border:none;padding:0}
+.final p{font-size:.95rem}
+.final .cta a.primary{background:#fff;color:#0f766e}
+.note{font-size:.82rem;color:#5f7272;margin-top:18px;line-height:1.7}
+.feat{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.feat{grid-template-columns:1fr 1fr}}
+.feat div{background:#fff;border:1px solid #dbe5e5;border-radius:12px;padding:14px 16px;font-size:.92rem}
+.feat b{color:#0f766e;display:block;margin-bottom:4px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>業務自動化システム 見本</h1>
-<p>地域密着型サービス業向けの仕組みの見本です。お客様が見る画面と、店側が使う管理画面を分けてあります。料金・社名・データはすべて架空です。</p>
+<header class="hero">
+<div class="kicker">地域密着型サービス業のための業務自動化</div>
+<h1>見積もりと問い合わせ対応を、<br>仕組みに任せませんか。</h1>
+<p>お客様がスマホで選ぶだけで概算金額が出て、そのまま申し込める。問い合わせには即時返信が届き、台帳に自動で記録される。受付・計算・返信・記録を自動化し、人は最終確認と接客に集中できる形にします。</p>
+<div class="cta">
+<a class="primary" href="./industries/">業種別の見本を触ってみる</a>
+<a class="ghost" href="#price">料金を見る</a>
+</div>
+</header>
+
+<section>
+<h2>こんな悩みはありませんか</h2>
+<ul class="pain">
+<li><b>見積もりの電話対応に時間を取られる。</b>内容を聞き取り、料金表を見ながら計算して、金額を返信する。現場作業の合間に何度も中断される。</li>
+<li><b>夜間・休日の問い合わせを取りこぼす。</b>営業時間外は返信できず、その間に他店へ流れてしまう。</li>
+<li><b>返信が遅れて競合に先を越される。</b>メールに気づくのが翌日になり、先に返した店に案件を取られる。</li>
+<li><b>誰が対応したか分からない。</b>二重対応や、未対応のまま放置が起きる。</li>
+</ul>
+</section>
+
+<section>
+<h2>自動概算見積もりシステム</h2>
+<p class="lead">お客様が箇所・台数・オプションを選ぶだけで、割引・出張費・消費税込みの概算金額と内訳がその場で表示され、そのまま申し込めます。</p>
+<div class="vs">
+<div class="col before">
+<h4>現状</h4>
+<ul>
+<li>電話やLINEで「いくらかかる？」と聞かれるたびに聞き取りと計算</li>
+<li>営業時間外は金額を答えられず、機会を逃す</li>
+<li>計算ミスや説明のばらつきが起きる</li>
+</ul>
+</div>
+<div class="col after">
+<h4>導入後</h4>
+<ul>
+<li>夜中でもお客様自身で概算金額を確認して申し込める</li>
+<li>割引・出張費・税込みまで自動計算で正確</li>
+<li>店側は管理画面で申し込みを確認して連絡するだけ</li>
+</ul>
+</div>
+</div>
 <div class="card">
-<b>自動概算見積もりシステム</b>
-<span>清掃箇所と台数を選ぶだけで、割引・出張費・税込みの概算金額がその場で出て、そのまま申し込めます。店側画面では申し込みの一覧とステータス管理ができます。</span>
+<h3>ハウスクリーニングの見本</h3>
+<p class="lead" style="margin:0">お客様画面と店側画面を分けてあります。同じブラウザで申し込むと、店側画面の一覧にも反映されます。</p>
 <div class="links">
 <a class="cust" href="./estimate/">お客様画面を見る</a>
 <a class="adm" href="./estimate/admin/">店側画面を見る</a>
 </div>
 </div>
+</section>
+
+<section>
+<h2>問い合わせ対応の自動化</h2>
+<p class="lead">問い合わせが来た瞬間に即時返信を送り、台帳へ自動記録。未対応アラート、日程調整、前日のリマインドまでを自動化します。</p>
+<div class="vs">
+<div class="col before">
+<h4>現状</h4>
+<ul>
+<li>問い合わせメールに気づくのが遅れ、返信が翌日になる</li>
+<li>対応状況が個人の記憶頼みで、放置や二重対応が起きる</li>
+<li>日程調整のやり取りに何往復もかかる</li>
+</ul>
+</div>
+<div class="col after">
+<h4>導入後</h4>
+<ul>
+<li>受付直後に即時返信が届き、お客様を待たせない</li>
+<li>台帳に自動記録され、未対応はアラートで知らせる</li>
+<li>候補日時を送ってお客様が選ぶ形で、前日リマインドも自動</li>
+</ul>
+</div>
+</div>
 <div class="card">
-<b>問い合わせ対応の自動化</b>
-<span>問い合わせ受付から即時返信、台帳記録、日程調整、リマインドまでを自動化する仕組みの見本です。店側画面では未対応アラートやダッシュボード、候補日時の提示ができます。</span>
+<h3>問い合わせ管理の見本</h3>
+<p class="lead" style="margin:0">受付フォーム、自動返信の文面、日程確定、店側のダッシュボードと未対応アラートまで確認できます。</p>
 <div class="links">
 <a class="cust" href="./inquiry/">お客様画面を見る</a>
 <a class="adm" href="./inquiry/admin/">店側画面を見る</a>
 </div>
 </div>
-<p class="note">※ 見本のため、入力内容はこのブラウザ内でのみ使われ、外部に送信されません。実運用では店側画面に認証を付け、お客様には見えない形で運用します。</p>
+</section>
+
+<section>
+<h2>業種に合わせて作ります</h2>
+<p class="lead">業種ごとに質問項目と計算ルールを変えた型を用意しています。会社ごとに料金表・対応エリア・割引などを差し替えて、設定済みの状態で納品します。自分の業種の見本を触ってみてください。</p>
+<div class="grid">
+<a href="./estimate/">ハウスクリーニング<span>箇所・台数・オプション</span></a>
+<a href="./industries/aircon/">エアコン取付・移設<span>台数・追加工事</span></a>
+<a href="./industries/painting/">外壁・屋根塗装<span>概算レンジ＋現地調査予約</span></a>
+<a href="./industries/pest/">害虫駆除<span>害虫の種類・数量</span></a>
+<a href="./industries/junk/">不用品回収・遺品整理<span>品目・トラック積み放題</span></a>
+<a href="./industries/garden/">庭木剪定・造園<span>木の大きさ・本数</span></a>
+<a href="./industries/emergency/">鍵・水回りの駆けつけ<span>時間帯料金込み</span></a>
+<a href="./industries/moving/">小規模・単身引越し<span>プラン・距離</span></a>
+<a href="./industries/carbody/">車の板金塗装<span>修理部位ごと</span></a>
+</div>
+<p class="note">※ 見本の料金・社名はすべて架空で、料金表は仮置きです。実際の納品では、あなたの会社の料金表とルールを反映します。</p>
+</section>
+
+<section>
+<h2>このサービスの特徴</h2>
+<div class="feat">
+<div><b>業種特化</b>あなたの業種の料金ルールに合わせた質問項目と計算で作ります。汎用ツールの設定に悩む必要はありません。</div>
+<div><b>設定済み納品</b>料金表の反映から動作確認まで済ませた状態でお渡しします。受け取ってすぐ使い始められます。</div>
+<div><b>店舗自身で料金変更</b>料金改定のたびに依頼しなくても、店側で料金表を変更できる形にします。</div>
+<div><b>申し込みまで一元化</b>見積もり表示で終わらず、申し込み受付・台帳記録・店舗への通知までつながります（プランにより範囲が異なります）。</div>
+<div><b>専用サーバーの契約不要</b>あなたのGoogleアカウントの中で完結する構成です。サーバー代はかかりません。</div>
+<div><b>無料利用枠内では固定費ゼロ</b>月額制サービスと違い、買い切りです。無料利用枠の範囲では月々の固定費はかかりません（有料プランを使う場合は別途）。</div>
+</div>
+</section>
+
+<section id="price">
+<h2>料金</h2>
+<h3>自動概算見積もりシステム</h3>
+<table>
+<tr><th>プラン</th><th>内容</th><th>価格</th></tr>
+<tr><td>基本</td><td>料金計算・内訳表示、既存ページへの設置案内</td><td class="price">29,800円</td></tr>
+<tr><td>標準</td><td>見積もり計算＋申し込みフォーム＋台帳記録＋店舗通知＋料金変更手順</td><td class="price">49,800円</td></tr>
+<tr><td>しっかり</td><td>標準＋条件分岐の拡張、未対応通知、日程調整などの連携</td><td class="price">79,800円</td></tr>
+</table>
+<h3 style="margin-top:20px">問い合わせ対応の自動化</h3>
+<table>
+<tr><th>プラン</th><th>内容</th><th>価格</th></tr>
+<tr><td>基本</td><td>即時返信＋台帳への自動記録＋未対応アラート</td><td class="price">50,000円</td></tr>
+<tr><td>日程調整付き</td><td>基本＋候補日時の提示・確定＋前日リマインド</td><td class="price">80,000円</td></tr>
+</table>
+<div class="monitor">
+<b>モニター価格（先着3件ずつ）</b><br>
+見積もり 基本プラン <span class="price">19,800円</span>（通常29,800円）／ 問い合わせ 基本プラン <span class="price">35,000円</span>（通常50,000円）。<br>
+導入事例としてご協力いただける方を対象に、通常価格よりお安く提供します。
+</div>
+<p class="note">※ 月額3,880円程度の月額制フォームサービスと比べると、買い切り50,000円は単純計算で約13ヶ月分です。それ以降は無料利用枠内では固定費ゼロで運用できます。機能・サポート範囲はサービスにより異なります。</p>
+</section>
+
+<section>
+<h2>導入の流れ</h2>
+<ol class="steps">
+<li><b>ご相談・ヒアリング</b>：業種、料金表、対応エリア、受付の流れを伺います。対応可否を確認してから進めます。</li>
+<li><b>仕様の確認</b>：質問項目と計算ルール（割引・出張費・税・端数処理）を文書で確定します。</li>
+<li><b>制作・設定</b>：あなたの会社の料金表を反映し、動作テストまで済ませます。</li>
+<li><b>納品・設置案内</b>：ホームページや公式LINEへの設置方法をご案内します。</li>
+<li><b>運用開始</b>：料金変更の手順書をお渡しします。納品後の不具合修正期間を明示します。</li>
+</ol>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<details>
+<summary>サーバーは必要ですか？</summary>
+<p>専用サーバーの契約は不要です。計算と表示はお客様のブラウザで動き、記録と通知はあなたのGoogleアカウントの仕組み（スプレッドシート等）の中で完結します。</p>
+</details>
+<details>
+<summary>ホームページに付けるのは難しいですか？</summary>
+<p>リンクを貼る形なら数分で設置できます。公式LINEのリッチメニューにもリンクを置けます。制作会社が管理しているサイトの場合は、その会社への変更依頼が必要なことがあります。設置方法は納品時にご案内します。</p>
+</details>
+<details>
+<summary>料金が変わったらどうしますか？</summary>
+<p>店側で料金表を変更できる形で納品します。手順書もお渡しするので、改定のたびに依頼する必要はありません。</p>
+</details>
+<details>
+<summary>月額費用はかかりますか？</summary>
+<p>買い切りで、無料利用枠内では固定費ゼロです。Google WorkspaceやLINEの有料プランなどを使う場合は、その費用が別途かかります。</p>
+</details>
+<details>
+<summary>見積もり金額が現場と違ったらどうなりますか？</summary>
+<p>あくまで概算として表示し、正確な金額は現地確認後にご案内する旨を画面に明記します。外壁塗装のように現場条件で金額が動く業種では、確定金額ではなく概算レンジ＋現地調査予約の形にします。</p>
+</details>
+<details>
+<summary>問い合わせはどこから受け付けられますか？</summary>
+<p>リンク先の受付フォーム、許可された通知メール、公式APIやCSVなど、規約に沿った経路が起点になります。Googleビジネスプロフィールの旧チャット機能は終了しているため、Googleマップからはフォームへのリンク経由で受け付ける形です。無断スクレイピングや規約に反する外部誘導は行いません。</p>
+</details>
+<details>
+<summary>購入前に相談できますか？</summary>
+<p>購入前に必ずご相談ください。業種と受付の流れを伺い、対応可否を確認してから進めます。無理に受注はいたしません。</p>
+</details>
+</section>
+
+<div class="final">
+<h2>まずは見本を触ってみてください</h2>
+<p>自分の業種の見本で、お客様の操作と店側の画面を確認できます。<br>相談受付ページは準備中のため、まずは見本をご覧ください。</p>
+<div class="cta">
+<a class="primary" href="./industries/">業種別の見本を見る</a>
+</div>
+</div>
+
+<p class="note">※ 本ページの見本は、入力内容がこのブラウザ内でのみ使われ、外部に送信されません。実運用では店側画面に認証を付け、お客様には見えない形で運用します。</p>
 </div>
 </body>
 </html>
