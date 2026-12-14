@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料相談・お見積りのご依頼</title>
+<style>
+  :root{
+    --bg:#f3f6f5; --card:#ffffff; --fg:#1d2a28; --muted:#5d6e6b; --line:#d6dedc;
+    --accent:#1b6b57; --accent-fg:#ffffff; --warn:#c9302c; --warn-bg:#fcebea; --ok:#23794a; --ok-bg:#e2f4ea;
+    --field:#ffffff; --field-line:#b9c6c3; --chip:#eef3f1;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#111a18; --card:#18231f; --fg:#e6efec; --muted:#9fb2ad; --line:#2a3a36; --accent:#4fc09f; --accent-fg:#08201a;
+      --warn:#ff7b75; --warn-bg:#3a1f1f; --ok:#6fd39a; --ok-bg:#183326; --field:#101917; --field-line:#3b4f4a; --chip:#1f2d29; color-scheme:dark}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+  .wrap{max-width:600px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+  h1{font-size:1.2rem;margin:0}
+  .store{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+  .lead{margin:14px 0 0;font-size:.92rem}
+  .card{margin-top:16px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  label,.lbl{display:block;margin:16px 0 5px;font-weight:700;font-size:.9rem}
+  form>label:first-child{margin-top:0}
+  .req{margin-left:6px;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-size:.68rem}
+  .opt{margin-left:6px;color:var(--muted);font-size:.72rem;font-weight:400}
+  input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{width:100%;padding:12px;border:1px solid var(--field-line);border-radius:8px;background:var(--field);color:var(--fg);font:inherit;font-size:16px}
+  textarea{min-height:120px;resize:vertical}
+  input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+  .row{display:flex;flex-wrap:wrap;gap:12px}
+  .row>div{flex:1 1 160px;min-width:0}
+  .hint{margin:4px 0 0;color:var(--muted);font-size:.78rem}
+  .err{margin:5px 0 0;color:var(--warn);font-size:.84rem;font-weight:700}
+  [aria-invalid="true"]{border-color:var(--warn)!important;background:var(--warn-bg)!important}
+  .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
+  .ph{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--chip);border:1px solid var(--line)}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;padding:0;border:0;border-radius:14px;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:28px;cursor:pointer}
+  .ph.busy::after{content:"処理中";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-size:.78rem}
+  .addph{display:block;width:100%;padding:12px;border:1px dashed var(--field-line);border-radius:8px;background:transparent;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+  .agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-weight:400;font-size:.88rem}
+  .agree input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+  .submit{width:100%;margin-top:20px;padding:16px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-fg);font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+  .submit:disabled{opacity:.55;cursor:default}
+  .banner{margin-top:14px;padding:10px 12px;border-radius:8px;font-size:.86rem;font-weight:700}
+  .banner.ng{background:var(--warn-bg);color:var(--warn)}
+  .done h2{margin:0 0 6px;font-size:1.1rem}
+  .done .no{display:inline-block;margin:6px 0 10px;padding:4px 12px;border-radius:6px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:1.1rem;letter-spacing:.04em}
+  .done ol{margin:8px 0 0;padding-left:1.3em;font-size:.92rem}
+  .link{margin-top:16px;width:100%;padding:13px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+  [hidden]{display:none!important}
+  footer{margin-top:20px;color:var(--muted);font-size:.76rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============================================================
+  ★ ここだけ書き換えてください ★
+  GAS_URL ：GASをWebアプリとして公開したときの「…/exec」で終わるURL
+  STORE_NAME ：画面に表示する店舗名
+  ============================================================ -->
+<script>
+  var GAS_URL    = 'https:/https://script.google.com/macros/s/AKfycbwLna6xdrjJID9jpzwaosSTkMddhT_sKrAZ7W8Kfd4AMnm9yoo93jZEYi0g77lXtM8N/exec/exec';
+  var STORE_NAME = 'さくらリフォーム（架空）';
+  var STORE_TEL  = '000-0000-0000';
+  var MAX_PHOTOS = 5;
+</script>
+
+<header>
+  <h1>無料相談・お見積りのご依頼</h1>
+  <p class="store" id="storeName"></p>
+</header>
+
+<div id="cfgWarn" class="banner ng" hidden>設定が未完了です。このファイル冒頭の GAS_URL を、公開したWebアプリのURLに書き換えてください。</div>
+
+<main id="formView">
+  <p class="lead">下の内容をご入力ください。送信後すぐに、受付のメールが届きます。</p>
+  <form class="card" id="form" novalidate autocomplete="on">
+
+    <label for="name">お名前<span class="req">必須</span></label>
+    <input type="text" id="name" name="name" autocomplete="name" maxlength="50" placeholder="例：山田 花子">
+    <div class="err" id="e-name" hidden></div>
+
+    <label for="tel">電話番号<span class="req">必須</span></label>
+    <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="例：090-1234-5678">
+    <div class="err" id="e-tel" hidden></div>
+
+    <label for="email">メールアドレス<span class="req">必須</span></label>
+    <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="200" placeholder="例：hanako@example.com">
+    <p class="hint">受付のメールをお送りします。迷惑メールの設定をご確認ください。</p>
+    <div class="err" id="e-email" hidden></div>
+
+    <div class="row">
+      <div>
+        <label for="zip">郵便番号<span class="req">必須</span></label>
+        <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="8" placeholder="例：460-0001">
+        <div class="err" id="e-zip" hidden></div>
+      </div>
+    </div>
+    <label for="address">ご住所（訪問先）<span class="req">必須</span></label>
+    <input type="text" id="address" name="address" autocomplete="street-address" maxlength="200" placeholder="例：愛知県名古屋市中区○○1-2-3">
+    <div class="err" id="e-address" hidden></div>
+
+    <label for="topic">ご相談の種類<span class="opt">任意</span></label>
+    <select id="topic" name="topic">
+      <option value="">選択してください</option>
+      <option>キッチン</option>
+      <option>お風呂・洗面</option>
+      <option>トイレ</option>
+      <option>外壁・屋根</option>
+      <option>床・壁紙などの内装</option>
+      <option>バリアフリー・手すり</option>
+      <option>水まわりの修理・不具合</option>
+      <option>その他・まず相談したい</option>
+    </select>
+
+    <label for="body">ご相談内容<span class="req">必須</span></label>
+    <textarea id="body" name="body" maxlength="2000" placeholder="例：築20年の戸建てです。キッチンのコンロをIHに替えたいです。"></textarea>
+    <div class="err" id="e-body" hidden></div>
+
+    <div class="row">
+      <div>
+        <label for="wishDate">訪問の希望日<span class="opt">任意</span></label>
+        <input type="date" id="wishDate" name="wishDate">
+      </div>
+      <div>
+        <label for="wishTime">希望の時間帯<span class="opt">任意</span></label>
+        <select id="wishTime" name="wishTime">
+          <option value="">いつでも</option>
+          <option>午前</option>
+          <option>午後</option>
+          <option>夕方</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">受付後、空いている日時の候補を3つお送りします。そこからお選びいただけます。</p>
+
+    <div class="lbl">写真（任意・最大<span id="maxPh"></span>枚）</div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <button type="button" class="addph" id="addPhoto">＋ 写真を追加する（不具合の箇所・設置場所など）</button>
+    <div class="photos" id="photos"></div>
+    <div class="err" id="e-photo" hidden></div>
+
+    <!-- いたずら対策：人間には見えない欄。入力されたら自動投稿とみなします -->
+    <div class="hp" aria-hidden="true">
+      <label for="hp">この欄は空のままにしてください</label>
+      <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <label class="agree" for="agree">
+      <input type="checkbox" id="agree">
+      <span>ご入力いただいた個人情報を、ご相談への対応・ご連絡のために利用することに同意します。<span class="req">必須</span></span>
+    </label>
+    <div class="err" id="e-agree" hidden></div>
+
+    <div class="banner ng" id="sendErr" role="alert" hidden></div>
+    <button type="submit" class="submit" id="submit">この内容で送信する</button>
+  </form>
+</main>
+
+<section id="doneView" class="card done" hidden aria-live="polite">
+  <h2 id="doneTitle">送信ありがとうございました</h2>
+  <div class="no" id="doneNo"></div>
+  <p id="doneText"></p>
+  <ol id="doneSteps">
+    <li>受付のメールが届きます。メールの中のリンクから、訪問の日時をお選びください。</li>
+    <li>日時が確定すると、確定のメールが届きます。</li>
+    <li>訪問の前日に、リマインドのメールが届きます。</li>
+  </ol>
+  <button type="button" class="link" id="again">続けて別のご相談を送る</button>
+</section>
+
+<footer>※ このページはデモ用です。社名・電話番号はすべて架空です。</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var startedAt = Date.now();
+  var photos = []; // {id, data(base64), url, busy}
+  var seq = 0, sending = false;
+
+  $('storeName').textContent = STORE_NAME;
+  $('maxPh').textContent = MAX_PHOTOS;
+  if (/XXXX/.test(GAS_URL)) $('cfgWarn').hidden = false;
+
+  // 希望日は明日以降
+  (function () {
+    var d = new Date(); d.setDate(d.getDate() + 1);
+    var z = function (n) { return ('0' + n).slice(-2); };
+    $('wishDate').min = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  })();
+
+  /* ---------- 写真：読み込み→縮小→JPEG化（通信量と保存容量を抑える） ---------- */
+  function loadBitmap(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return viaImg(file); });
+    }
+    return viaImg(file);
+  }
+  function viaImg(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('decode')); };
+      im.src = u;
+    });
+  }
+  function shrink(file) {
+    return loadBitmap(file).then(function (bmp) {
+      var w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight, max = 1280, k = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      var url = c.toDataURL('image/jpeg', 0.8);
+      return { data: url.split(',')[1], url: url };
+    });
+  }
+  function renderPhotos() {
+    var box = $('photos'); box.innerHTML = '';
+    photos.forEach(function (p) {
+      var d = document.createElement('div'); d.className = 'ph' + (p.busy ? ' busy' : '');
+      if (p.url) { var im = document.createElement('img'); im.src = p.url; im.alt = '添付した写真'; d.appendChild(im); }
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'この写真を外す'); b.textContent = '×';
+      b.onclick = function () { photos = photos.filter(function (x) { return x.id !== p.id; }); renderPhotos(); };
+      d.appendChild(b); box.appendChild(d);
+    });
+    $('addPhoto').hidden = photos.length >= MAX_PHOTOS;
+  }
+  $('addPhoto').onclick = function () { $('file').click(); };
+  $('file').onchange = function () {
+    var files = Array.prototype.slice.call(this.files || []); this.value = '';
+    var err = $('e-photo'); err.hidden = true;
+    files.forEach(function (f) {
+      if (photos.length >= MAX_PHOTOS) { err.textContent = '写真は' + MAX_PHOTOS + '枚までです。'; err.hidden = false; return; }
+      if (f.size > 20 * 1048576) { err.textContent = '1枚20MBまでの写真を選んでください。'; err.hidden = false; return; }
+      var item = { id: ++seq, busy: true, data: '', url: '' }; photos.push(item); renderPhotos();
+      shrink(f).then(function (r) { item.data = r.data; item.url = r.url; item.busy = false; renderPhotos(); })
+        .catch(function () { photos = photos.filter(function (x) { return x.id !== item.id; }); renderPhotos(); err.textContent = 'この形式の写真は添付できませんでした。JPEGやPNGでお試しください。'; err.hidden = false; });
+    });
+  };
+
+  /* ---------- 入力チェック（サーバー側でも同じ確認をします） ---------- */
+  function digits(s) { return String(s || '').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^0-9]/g, ''); }
+  function setErr(id, msg) {
+    var e = $('e-' + id), f = $(id);
+    if (e) { e.textContent = msg || ''; e.hidden = !msg; }
+    if (f) { if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); }
+  }
+  function validate() {
+    var bad = [], v = function (id, msg) { setErr(id, msg); if (msg) bad.push(id); };
+    v('name', $('name').value.trim() ? '' : 'お名前を入力してください。');
+    v('tel', /^0\d{9,10}$/.test(digits($('tel').value)) ? '' : '電話番号を、市外局番から入力してください（例：090-1234-5678）。');
+    v('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()) ? '' : 'メールアドレスの形式をご確認ください。');
+    v('zip', /^\d{7}$/.test(digits($('zip').value)) ? '' : '郵便番号を7桁で入力してください。');
+    v('address', $('address').value.trim() ? '' : 'ご住所を入力してください。');
+    v('body', $('body').value.trim() ? '' : 'ご相談内容を入力してください。');
+    var a = $('agree').checked; $('e-agree').textContent = a ? '' : '同意していただくと送信できます。'; $('e-agree').hidden = a; if (!a) bad.push('agree');
+    return bad;
+  }
+  ['name', 'tel', 'email', 'zip', 'address', 'body'].forEach(function (id) { $(id).addEventListener('input', function () { setErr(id, ''); }); });
+  $('agree').addEventListener('change', function () { if (this.checked) $('e-agree').hidden = true; });
+
+  /* ---------- 送信 ---------- */
+  function showSendErr(m) { var b = $('sendErr'); b.textContent = m || ''; b.hidden = !m; }
+  function finish(res) {
+    $('formView').hidden = true; $('doneView').hidden = false;
+    if (res.duplicate) {
+      $('doneTitle').textContent = 'すでに受け付けています';
+      $('doneText').textContent = '同じ連絡先から、先ほどご相談をいただいています。追加の内容は担当者にお伝えしました。' + (res.mailSent === true ? '確認のメールもお送りしました。' : '');
+      $('doneSteps').hidden = true;
+    } else if (res.mailSent === false) {
+      $('doneTitle').textContent = '受け付けました';
+      $('doneText').textContent = '受付のメールをお送りできなかった可能性があります。担当者からお電話でご連絡します。お急ぎの場合は ' + STORE_TEL + ' までお電話ください。';
+      $('doneSteps').hidden = true;
+    } else {
+      $('doneTitle').textContent = '送信ありがとうございました';
+      $('doneText').textContent = 'ご登録のメールアドレスに、受付のメールをお送りしました。届かない場合は、迷惑メールフォルダをご確認ください。';
+    }
+    $('doneNo').textContent = res.receiptNo ? '受付番号 ' + res.receiptNo : '';
+    $('doneNo').hidden = !res.receiptNo;
+    window.scrollTo(0, 0);
+  }
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    showSendErr('');
+    var bad = validate();
+    if (bad.length) { var f = $(bad[0]); if (f) f.focus(); return; }
+    if (photos.some(function (p) { return p.busy; })) { showSendErr('写真の処理が終わるまで、少しお待ちください。'); return; }
+    if (/XXXX/.test(GAS_URL)) { showSendErr('送信先（GAS_URL）が未設定です。'); return; }
+    var payload = {
+      name: $('name').value.trim(), tel: digits($('tel').value), email: $('email').value.trim(), zip: digits($('zip').value),
+      address: $('address').value.trim(), topic: $('topic').value, body: $('body').value.trim(),
+      wishDate: $('wishDate').value, wishTime: $('wishTime').value,
+      photos: photos.map(function (p) { return { mime: 'image/jpeg', data: p.data }; }),
+      hp: $('hp').value, elapsed: Date.now() - startedAt
+    };
+    sending = true; var btn = $('submit'); btn.disabled = true; btn.textContent = '送信しています…';
+    // GASはCORSの事前確認（プリフライト）に答えられないため、text/plain で送ります
+    fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok) { finish(res); return; }
+        if (res && res.errors) { Object.keys(res.errors).forEach(function (k) { setErr(k, res.errors[k]); }); }
+        showSendErr((res && res.message) || '送信できませんでした。');
+      })
+      .catch(function () {
+        showSendErr('送信結果を確認できませんでした。通信状況をご確認のうえ、もう一度お試しください。すでに届いている場合は、受付のメールが届きます。お急ぎの場合は ' + STORE_TEL + ' までお電話ください。');
+      })
+      .then(function () { sending = false; btn.disabled = false; btn.textContent = 'この内容で送信する'; });
+  });
+
+  $('again').onclick = function () {
+    $('form').reset(); photos = []; renderPhotos(); startedAt = Date.now();
+    $('doneView').hidden = true; $('formView').hidden = false; $('doneSteps').hidden = false; window.scrollTo(0, 0);
+  };
+  renderPhotos();
+})();
+</script>
+</body>
+</html>
